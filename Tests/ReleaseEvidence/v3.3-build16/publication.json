@@ -1,0 +1,17 @@
+{
+  "version": "3.3",
+  "build": "16",
+  "tag": "v3.3-build.16",
+  "url": "https://github.com/jxz345/mimo/releases/tag/v3.3-build.16",
+  "source_commit": "8b5762c",
+  "github_asset_digests_match": true,
+  "assets": [
+    "install.sh",
+    "Mimo-3.3.pkg",
+    "Mimo-3.3.zip",
+    "release-build.json",
+    "SHA256SUMS"
+  ],
+  "tap_commit": "ac32735",
+  "published_cask_matches_generated": true
+}

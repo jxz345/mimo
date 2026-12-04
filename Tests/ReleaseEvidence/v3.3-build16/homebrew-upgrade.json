@@ -1,0 +1,35 @@
+{
+  "version": "3.3",
+  "build": "16",
+  "published_brew_upgrade": "passed",
+  "installed_identity_signature_and_hashes_match": true,
+  "all_three_launchd_roles_running": true,
+  "settings_and_credentials_retained": true,
+  "proxy": "ProxySocks5",
+  "mode": "rule",
+  "family": "ipv4",
+  "PF_heartbeat_launchd_healthy": true,
+  "GUI_running": true,
+  "restoration_method": "production RPC; GUI launched as logged-in user, not a native-click test",
+  "settled_seconds": 38.0,
+  "samples": 18,
+  "unexpected_events": [],
+  "brew_execution": {
+    "label": "01-upgrade16",
+    "arguments": [
+      "upgrade",
+      "--cask",
+      "jxz345/tap/mimo"
+    ],
+    "started_epoch": 1796378738.082678,
+    "passed": true,
+    "status": 0,
+    "finished_epoch": 1796378797.95547,
+    "cleanup": {
+      "drop_absent": true,
+      "credential_directory_absent": true,
+      "global_sudo_syntax_valid": true
+    }
+  },
+  "test_harness_note": "Initial test-admin invocation could not read GUI-owner-only Caskroom metadata and made no changes. Upgrade then ran as the existing Homebrew owner using authenticated nested sudo; temporary authentication files and command-specific setting were removed."
+}
