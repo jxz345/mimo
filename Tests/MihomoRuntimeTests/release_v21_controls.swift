@@ -31,7 +31,8 @@ enum V21Controls {
             guard status == errAuthorizationSuccess, AuthorizationMakeExternalForm(authorization, &external) == errAuthorizationSuccess else { throw DaemonFailure.unauthorized }
             request.authorization = withUnsafeBytes(of: external) { Data($0) }
         }
-        let response = try await DaemonRPC.call(request, timeout: 75, returningFailures: true)
+        let label = request.command == .supervisor ? MimoRuntime.supervisorLabel : MimoService.label
+        let response = try await DaemonRPC.call(request, timeout: 75, serviceLabel: label, returningFailures: true)
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
         print(String(decoding: try encoder.encode(response), as: UTF8.self))
     }

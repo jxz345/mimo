@@ -1,9 +1,26 @@
 # Mimo for macOS
 
-**Mimo 3.1 (build 12)** provides strict IPv4 or dual-stack proxy routing and exit-IP
+**Mimo 3.2 (build 14)** provides strict IPv4 or dual-stack proxy routing and exit-IP
 monitoring. The [current implementation record](Design/MIMO_3_0_IMPLEMENTATION.md)
 separates code, executed tests and remaining qualification. Each published build
 has a distinct build number, including updates with the same marketing version.
+
+Version 3.2 tests a candidate proxy before switching or saving an active proxy
+edit. Authentication rejection now says to check the proxy username/password;
+refused connections, timeouts, unsupported authentication and rejected CONNECT
+requests have separate messages. A failed test keeps the working selection and
+saved credentials, without pausing IP providers. Inactive entries can still be
+saved without connecting. The dashboard opens taller so its normal content fits
+without scrolling on a sufficiently large display. See the
+[3.2 release checks](Design/MIMO_V3_2_RELEASE_CHECKS.md) for qualification.
+
+The test connects natively to the candidate, authenticates, requests a tunnel to
+`1.1.1.1:443`, then closes without sending TLS or HTTP payloads through that tunnel.
+It does not replace exit-IP approval. Approved traffic and Direct remain usable
+while testing; already-blocked traffic stays blocked. Core temporarily permits
+only the candidate TCP endpoint for its runtime group when needed and restores
+that permission before reporting the result. Select Direct to cancel a stalled
+switch. Proxy settings show the error; Event Log records numeric reply stages.
 
 Version 3.1 keeps approved traffic open during exit-IP observations, coalesces
 rapid user requests, and keeps service status responsive during network work.
@@ -37,8 +54,9 @@ controller responsiveness and launchd registration are checked independently.
 A failed job-list query alone is not evidence that the known engine exited.
 
 Removing the currently approved IP revokes access immediately. Adding a rejected
-IP requires a fresh check before reopening. Proxy/mode/family/profile changes,
-real network changes and runtime failures still block first. A check that begins
+IP requires a fresh check before reopening. After a candidate proxy passes its
+connection test, committing the proxy change blocks before exit verification.
+Mode/family/profile changes, real network changes and runtime failures still block first. A check that begins
 blocked stays blocked until fresh approval and runtime validation succeed.
 Direct monitoring leaves Mimo's network controls released.
 
@@ -348,11 +366,11 @@ Stop-receipt ordering regression was reproduced and fixed. See the
 
 | Feature | Behavior |
 | --- | --- |
-| Native app, menu bar, widgets | Dashboard/Settings aligned with the approved mock: fixed address rows with country flags and family verdict/time, aligned card bottoms, reserved status-message height, compact equal service rows, Stop/Activate and uninstall controls. Default 1040×640 window; minimum 880×520 keeps routing controls visible. Status updates coalesce native menu work; unchanged health updates do not rewrite local fallback preferences. Settings drafts survive navigation; page navigation accepts window-activating clicks on macOS 15 and later. Direct/Allowed/blocked indicators, Event Log, widgets and macOS 26 Control Center entry. |
+| Native app, menu bar, widgets | Dashboard/Settings aligned with the approved mock: fixed address rows with country flags and family verdict/time, aligned card bottoms, reserved status-message height, compact equal service rows, Stop/Activate and uninstall controls. Default 1040×800 window; the old standard 1040×640 frame migrates, custom sizes remain respected, and screen fitting preserves scrolling on smaller displays. Minimum 880×520 keeps routing controls visible. Status updates coalesce native menu work; unchanged health updates do not rewrite local fallback preferences. Settings drafts survive navigation; page navigation accepts window-activating clicks on macOS 15 and later. Direct/Allowed/blocked indicators, Event Log, widgets and macOS 26 Control Center entry. |
 | Shared state and ownership | Core serializes shared settings, credentials, routing, quotas, service actions and revisions across accounts. GUI clients only request actions and display results. |
 | Rapid user operations | Within a contiguous run of pending mode-only requests, the newest replaces older pending modes. Already-admitted work finishes and physically joins; other edits form ordering barriers. Superseded/cancelled callers receive normal outcomes. Mode buttons accept up to 32 pending mode intents without enabling unrelated editors; core rebases only mode. Per-GUI issued sequences prevent reordered RPC delivery from reviving an older intent; authenticated streams are capped at 128 for the core lifetime, with explicit restart recovery. Per-instance state sequences and connection fences prevent stale GUI rollback. Refresh uses one active lookup and one pending demand; ticket/generation/lookup ownership prevents stale replay and permanent Checking. Structured results distinguish checked/allowed, checked/blocked, superseded, cancelled, provider failure, deferred and internal failure. |
 | Core-owned infrastructure | Three named background items (supervisor, heartbeat, mihomo); no Perl launch jobs. Supervisor owns settings, monitoring, GUI API and engine/PF/DNS repair; existing heartbeat job only recovers supervisor. Independent progress checks, serialized/backed-off recovery and explicit heartbeat status. No extra core job. |
-| Proxy catalog | Multiple HTTP/SOCKS5 entries; one active or None. Inactive edits save without reload. Active edits reverify protected modes; removal/None restores Direct. |
+| Proxy catalog | Multiple HTTP/SOCKS5 entries; one active or None. Core tests newly selected proxies and active edits before persistence or routing changes, with explicit authentication, connection and protocol errors. Failure preserves the old selection/password/revision and does not pause IP providers. Inactive edits save without dialing or reload. Successful active changes reverify protected modes; removal/None restores Direct. |
 | Local credentials | Owner-only shared password/token storage; legacy migration/import only uses Keychain. No credentials in public snapshots or artifacts. |
 | Modes and family control | Direct, Rule, Global; strict IPv4 and dual stack as described above. Family control appears only on the dashboard. Every effective protected family edit performs fresh IPv4 verification; its confirmed pre-commit block is reused only within the same unchanged transaction. |
 | Editable bypass | Add/edit/remove/reorder domain blocks and toggle each block. Apply reloads and verifies Rule; Global/Direct save for future Rule use. |
@@ -369,7 +387,7 @@ Stop-receipt ordering regression was reproduced and fixed. See the
 | Services and communication | Core-owned bounded health snapshots and uniform ages; typed deferral/retry outcomes, coalesced post-transition reconciliation and scope-matched PF evidence. Cross-account GUI reconnection does not run health repair. Online Direct cleanup uses an owned, joined transient worker; protected PF/profile/DNS preparation uses serialized background work with checked receipts. Status/event requests remain available, and replacement mutations join physical completion. No extra launchd job. |
 | Cleanup and coexistence | Full Stop/uninstall removes current and older owned firewall/DNS settings, restores saved IPv6 settings and checks native Tailnet DNS. Unrelated VPNs remain untouched. |
 | Installation restoration | Install/reinstall/upgrade/Activate restore all roles, verify health, ask before replacing conflicts, preserve settings and journal rollback. |
-| Diagnostics | Dashboard → Event Log offers a concise timeline plus Core log, Heartbeat log and GUI log tabs with full recent diagnostic records, Pause, native selection and Copy controls. Service logs are read through bounded local service requests, without administrator authentication or widening file permissions; unavailable sources retain their last records with an explicit status. IP checks also record numeric TLS/URL errors, bounded connection metrics and provider-correlated engine warning categories; raw engine messages, credentials and request URLs are discarded. Privacy settings, Copy Diagnostics and persistent machine logs remain available. Runtime rotation at 5 MiB/UTC day, scheduled retention (7 days by default), and 64 MiB/128-file budgets per log directory; service output rotates without restarting services. |
+| Diagnostics | Dashboard → Event Log offers a concise timeline plus Core log, Heartbeat log and GUI log tabs with full recent diagnostic records, Pause, native selection and Copy controls. Service logs are read through bounded local service requests, without administrator authentication or widening file permissions; unavailable sources retain their last records with an explicit status. IP checks also record numeric TLS/URL errors, bounded connection metrics and provider-correlated engine warning categories; raw engine messages, credentials and request URLs are discarded. An optional read-only SOCKS reply trace reports numeric incoming proxy replies without saving raw packets or capturing outgoing credentials. Privacy settings, Copy Diagnostics and persistent machine logs remain available. Runtime rotation at 5 MiB/UTC day, scheduled retention (7 days by default), and 64 MiB/128-file budgets per log directory; service output rotates without restarting services. |
 | Maintenance reference | Settings → Maintenance documents active/transition/released firewall rules and offers copyable inspection, release, reinstall and uninstall commands, including when core is disconnected. Commands do not execute from the reference page. |
 | Release identity | Distinct monotonically increasing build per publication; matching app, manifest, packages and checksums. Local rebuilds do not advance the published build. |
 | Legacy migration | Old names/settings/secrets are migration and cleanup inputs only; old provider runtime code is removed. |
@@ -757,6 +775,25 @@ timestamps; numeric underlying errors remain the primary TLS evidence. A failed 
 subscription never delays verification or changes access. Engine/profile logging
 remains silent; all added records use the existing rotated, capped runtime logs.
 See [TLS investigation and build-13 validation](Design/MIMO_IPRAFT_TLS_INVESTIGATION.md).
+
+When a SOCKS5 upstream rejection may be hidden by the engine, use the optional
+[read-only SOCKS reply trace](Scripts/diagnose-socks-replies.py) on the affected Mac:
+
+```bash
+sudo /usr/bin/python3 Scripts/diagnose-socks-replies.py --proxy IPRaft --seconds 90
+```
+
+Run it before reproducing the failure. It reads the saved numeric proxy address
+and captures only incoming packets from that endpoint on physical `enN`
+interfaces. It prints SOCKS method/authentication/connection reply codes and
+closure/TLS-record markers; it does not save raw packets, capture outgoing
+credentials, select a proxy or change Mimo/network settings. Save or copy its
+terminal output for diagnosis. Capture duration is capped at 300 seconds and
+output at 250 records; `--interface en0` narrows the physical interface when
+needed. A connection reply of zero means SOCKS accepted the request, not that
+the later TLS handshake succeeded. Capture begun mid-connection cannot establish
+the earlier reply. `--self-test` validates the parser without sudo or capture.
+
 These are privacy-filtered diagnostic records, not unrestricted access to root's
 stdout/stderr files. **GUI Log Files** opens only the current user's local logs.
 If a service is unavailable, its tab clearly labels the retained records; opening

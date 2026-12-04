@@ -7,8 +7,11 @@ import Foundation
 final class MimoGateRequest: @unchecked Sendable {
     private let lock = NSLock()
     private var cancelled = false
+    private var completed = false
     var isCancelled: Bool { lock.withLock { cancelled } }
+    var isCompleted: Bool { lock.withLock { completed } }
     func cancel() { lock.withLock { cancelled = true } }
+    func finish() { lock.withLock { completed = true } }
 }
 
 /// Event queues can start revocation without scheduling the supervisor actor.
@@ -22,14 +25,19 @@ final class MimoApplicationGate: @unchecked Sendable {
                  operation: @escaping @Sendable (MimoGateRequest) throws -> Bool) -> MimoGateRequest {
         lock.withLock {
             if let pending {
-                if !replacing { return pending.token }
+                // Only concurrent revocations may share work. A completed
+                // receipt predates any later probe grant and cannot close it.
+                if !replacing && !pending.token.isCompleted { return pending.token }
                 pending.token.cancel()
                 pending.task.cancel()
             }
             let token = MimoGateRequest()
             let queue = self.queue
             let task = Task.detached(priority: .userInitiated) {
-                guard let result = await queue.run({ Result { try operation(token) } }) else { throw CancellationError() }
+                guard let result = await queue.run({
+                    defer { token.finish() }
+                    return Result { try operation(token) }
+                }) else { token.finish(); throw CancellationError() }
                 return try result.get()
             }
             pending = (token, task)

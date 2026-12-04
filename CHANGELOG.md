@@ -1,5 +1,12 @@
 # Mimo changelog
 
+## 3.2 (build 14) — 2026-12-04
+
+- Test candidate HTTP/SOCKS5 proxy connections and authentication in core before committing a switch or active edit. Return accurate authentication, connection and protocol errors; preserve the current proxy and provider eligibility on rejection.
+- Keep approved/Direct traffic running during preflight. In blocked mode, temporarily scope permission to the candidate runtime-group TCP endpoint and restore it using mutation ownership. Direct can cancel a stalled test.
+- Stop reusing completed firewall-close receipts after private-probe access has been granted. Keep bounded numeric diagnostics and replace the one-off cause-investigation helper with repeatable regression checks.
+- Increase the dashboard default from 1040×640 to 1040×800, migrate the old standard frame, and preserve custom sizing and small-screen fitting.
+
 ## 3.1 (build 13) — 2026-12-04
 
 - Add bounded, credential-free exit-IP transport diagnostics: numeric TLS/URL/CFStream errors, connection metrics, proxy UUID and request ownership, plus provider-correlated engine failure categories from a read-only controller subscription.

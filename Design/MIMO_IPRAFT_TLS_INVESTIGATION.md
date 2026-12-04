@@ -322,3 +322,223 @@ Temporary VM fixtures/helpers were removed after archiving evidence. The local
 credential backup was deleted on the VM without export. Temporary Homebrew
 authentication files and its scoped sudo setting were removed and sudo syntax
 validated. The existing VM and trusted test certificate were retained.
+
+
+## Reported build-13 recurrence: Delta actually reinstalled build 12
+
+Read-only inspection at 12:05–12:08 Singapore time on 4 December found:
+
+- `/Applications/Mimo.app` reports 3.1/build **12**. Its core, installed privileged
+  core, supervisor and heartbeat copies all match the published build-12 hash
+  `49e2f183814021f35d7fcbfccc44386bbbdd26cced49fbb86b6fbf231ab6495f`.
+- Homebrew's receipt records installation at **12:04:01**, using tap commit
+  `f6afe69205be4a083b53bab5ae25ca4addcde893` (build 12). The clean local `main`
+  checkout and `origin/main` still point there; its FETCH_HEAD was last updated
+  November 30. Published build 13 uses tap commit `dc4d4fe`. The reinstall
+  therefore used stale local metadata. Why the tap was not refreshed is not
+  established; no shell-history inspection or update was performed.
+- Four protected IPv4 checks fail: ipapi.co at **12:04:28**, IPWHOIS.io at
+  **12:04:30**, ipapi.is at **12:04:31**, then its manual retry at **12:04:39**.
+  Unified logs show NSURLError **−1200**, SSL **−9816**, with closure before the
+  server hello. Each provider failure gets the existing ~599-second local pause.
+- Ten native-policy preparation failures / blocked-native-transport failures
+  follow. Another proxy selection at **12:04:45** precedes success and traffic
+  opening at **12:04:49**. The captured state is active Rule/IPv4, Miyaip-SG.
+- **Zero build-13 transport/engine/native-rejection diagnostic events** are
+  available because this recurrence ran build 12. The component that closed
+  the upstream connection remains unproven.
+
+All three inspection checks completed: binary identity, correlated logs, and
+Homebrew receipt/tap state. No runtime tests, installation, service restart,
+network/trust edits or Homebrew/Git updates were performed on Delta.
+
+Before another reproduction, the user needs to refresh the tap, reinstall, and
+verify that `CFBundleVersion` prints `13`; marketing version `3.1` alone cannot
+distinguish the builds.
+
+[Sanitized evidence](../Tests/ReleaseEvidence/v3.1-build12/ipraft-tls-reinstalled12-20261204.json).
+
+## Confirmed build-13 recurrence — 12:12 Singapore time, 4 December
+
+The subsequent read-only check supersedes the installation state above. At
+12:13:24, the app reports **3.1/build 13**. The app's core, privileged core,
+supervisor and heartbeat copies all match the published core SHA-256
+`3c0f52423ce661f515d4bc36d7066dd58167211823492f55801377779ea10e69`.
+Homebrew records installation at 12:12:11 using build-13 tap commit `dc4d4fe`.
+The new diagnostic events originate from supervisor PID 30517.
+
+| Singapore time | Observed result |
+|---|---|
+| 12:12:09–10 | Miyaip-SG: ipapi.is completes TLS 1.3, HTTP/2, HTTP 200; lookup succeeds. |
+| 12:12:28.854 | Selecting IPRaft - SG commits Rule/IPv4 revision 34. |
+| 12:12:31.105 | ipapi.is fails: NSURLError −1200, CFStream domain 3, SSL −9816; request duration 325 ms. |
+| 12:12:32.590 | Automatic provider rotation to ipapi.co fails identically in 319 ms. |
+| 12:12:36.451 | Manual refresh of ipapi.co fails identically in 247 ms. |
+| 12:12:38.724 | Another manual refresh fails identically in 327 ms. |
+| 12:12:33.251–44.950 | Nine native-policy rejections, each paired with preparation and blocked-native-transport errors. |
+| 12:12:44.382 | Selecting Miyaip-SG commits revision 35. |
+| 12:12:48.263–48.645 | ipapi.co completes TLS 1.3, HTTP/2, HTTP 200; traffic opens and lookup succeeds. |
+| 12:12:51.147–51.396 | Manual observation also succeeds without closing the active gate. |
+
+### What the added transport logs establish
+
+All four failures use `private_proxy_probe`, IPRaft's proxy UUID, and IPv4.
+Both the numeric underlying errors and unified-log handshake states agree:
+the connection closes while the TLS client is waiting for the server hello.
+This is not evidence of a certificate-trust failure. URLSession reports no
+completed TLS transaction and omits connect/TLS start metrics on these failures;
+its `proxy=false` field here does **not** establish native bypass. The isolated
+build-13 qualification fixture already demonstrated the same incomplete metrics
+for a connection routed through the local proxy.
+
+The engine warning stream is connected before the failed requests. All four
+correlated windows contain **zero matched warnings and zero dropped warnings**.
+That is a real diagnostic limit: it does not prove upstream SOCKS connection
+success. The previously recorded pinned-engine SOCKS reply handling gap can
+produce this signature, but these logs do not establish the reply received from
+IPRaft. The closing component and initial TLS root cause remain unproven.
+
+### What the added firewall logs establish
+
+Every rejection reports `state=blocked`, `check=blocked_shape`, and identical
+`expectedDigest` / `liveDigest`. Mimo read the exact rules it had saved, then
+rejected their shape as an acceptable blocked policy. This identifies an
+internal lifecycle/validator mismatch; the generic “Another user changed the
+shared settings” message does not describe the observed check failure.
+
+The first TLS failure precedes this rejection loop. The loop therefore does not
+explain the initial TLS failure. A source-supported candidate remains reuse of
+a completed application-gate receipt after installing private-probe permission:
+`MimoApplicationGate.request(replacing: false)` returns a retained token,
+`confirm` retains its completed result, and `permitPrivateProbeOnline` changes
+the rules without invalidating that token. A subsequent failure close can then
+report blocked without freshly revoking the probe policy. The captured digests
+do not include the failing rule body, so this precise mechanism still requires
+the targeted VM snapshot/reproduction described above; it is not a completed fix.
+
+All **3/3 read-only inspection checks** are complete: installed identity,
+correlated transport/unified logs, and native-policy failure attribution.
+**No runtime tests were run and no Delta runtime settings were changed.**
+The captured final state is active Rule/IPv4 using Miyaip-SG. Raw captures stay
+in ignored, owner-only local storage; the evidence below excludes proxy
+addresses, usernames, passwords, tokens and exit IPs.
+
+[Sanitized build-13 evidence](../Tests/ReleaseEvidence/v3.1-build13/ipraft-tls-delta-20261204.json).
+
+## Cause isolation on mimo-vm — December 4
+
+Four targeted diagnostic checks completed; no application or engine behavior was
+changed. Delta remained read-only. These are diagnoses, not four successful
+product acceptance tests.
+
+1. **Configuration comparison:** matching build-13 core/engine and matching
+   IPRaft server, port, SOCKS type and username. Passwords were not compared or
+   exported, so complete credential equality is not claimed.
+2. **Real upstream protocol:** from the VM's physical interface, IPRaft returned
+   authentication status 0 and SOCKS CONNECT reply 0 for ipapi.co and api.ipapi.is.
+   These probes stop after SOCKS negotiation; they do not qualify TLS/HTTP.
+3. **Controlled installed-app failure:** a temporary VM-local SOCKS fixture
+   accepts authentication and returns CONNECT reply 5. Selecting it through the
+   production RPC reproduces SSL −9816 with zero engine warnings, plus 24
+   `blocked_shape` rejections. Of 35 PF snapshots over 35.8 seconds, 33 contain
+   `mimo:probe:deny` and two contain transition rules during provider rotation.
+   The logical gate is blocked in all snapshots. At each rejection, live and
+   expected hashes match. This confirms retained probe permission in the
+   failure lifecycle. The observation begins before all provider rotation has
+   finished; it is not a qualified 35-second *settled* failure window.
+4. **Restoration:** selecting the original proxy and immediately removing the
+   inactive fixture exposed another conflict. The initial return-to-active
+   deadline of 60 seconds failed; a later periodic check recovered at
+   04:28:01.403 UTC. This failure is retained, not counted as a clean first-pass
+   recovery. A final independent 35.7-second / 17-sample audit confirms active
+   Rule/IPv4, original settings, catalog and credentials, with zero abnormal
+   events. Temporary VM helpers, fixture and private backup were removed after
+   evidence verification; the credential backup was never exported.
+
+### Established code defects
+
+The pinned engine's `transport/socks5/socks5.go:ClientHandshake` reads the three
+bytes `VER, REP, RSV` but does not test `REP`. The fixture demonstrates the
+consequence using the installed engine: a known SOCKS rejection becomes a
+misleading TLS failure. This establishes a diagnostic/error-handling defect;
+it does **not** prove IPRaft sent reply 5 to Delta.
+
+The [gate receipt regression](../Tests/MimoServiceTests/TransportDiagnostics/gate-receipt-repro.swift)
+uses the production `MimoApplicationGate` and `MimoBlockingWorkQueue`, with a
+small simulated permission state. Close → grant probe → request close reuses
+the original token, reports success and calls the physical close only once.
+The required invariant fails (exit status 1). A fresh replacing request runs
+the close a second time and removes the probe permission. Together with the
+installed VM PF snapshots, this establishes the stale-receipt mechanism for
+the repeated blocked-native-policy errors.
+
+A correction should scope a completed close receipt to the permission generation
+it actually closed, invalidate it when probe/open permission changes, and still
+coalesce genuinely concurrent close requests. The blocked-state worker should
+operate only on a freshly confirmed blocked policy. It should not merely accept
+verification rules as a valid blocked snapshot or suppress the error log.
+The engine should validate SOCKS version, reserved/status bytes and surface a
+nonzero reply as an upstream proxy failure before reporting TLS. Neither
+correction is implemented in this investigation.
+
+### Delta's initial TLS cause: upstream authentication rejected
+
+The new [read-only SOCKS reply trace](../Scripts/diagnose-socks-replies.py) captures
+only incoming proxy packets, emits numeric protocol outcomes and saves no raw
+payload. Fragmented replies 0–8 and a coalesced domain-bound reply/TLS record
+passed parser controls. A live VM trace decoded three successful SOCKS replies
+and three incoming TLS handshake records; no runtime settings were changed by
+the tracer. The user was asked to run it on Delta during one reproduction.
+Delta's event log confirms another recurrence at 12:32:02 and 12:32:03 Singapore
+time, followed by success after changing proxy. The trace's terminal output
+was then supplied by the user and resolves that distinction.
+
+All four captured Delta flows report SOCKS method 2 (username/password),
+authentication response version 1 / **status 1**, and server resets. Authentication
+failure is recorded at 04:32:02.102, 04:32:02.203, 04:32:03.616 and 04:32:03.718
+UTC. No SOCKS CONNECT response is observed. These fall within the two logged
+failed provider request windows; this is timing correlation, not a separate
+socket-to-lookup identity proof. By [RFC 1929 section 2](https://www.rfc-editor.org/rfc/rfc1929.html#section-2),
+status zero means authentication success; any other value means failure and
+requires the server to close the connection.
+
+The immediate failure is therefore **IPRaft rejecting authentication on Delta**,
+before destination CONNECT or the provider's TLS handshake. Mihomo's local HTTP
+listener has already acknowledged CONNECT, so upstream rejection/closure appears
+to URLSession as SSL −9816 / NSURLError −1200. This is not evidence of an IP
+provider certificate or TLS-version defect. The ignored CONNECT-REP defect found
+in the separate fixture is **not** the cause demonstrated by this Delta trace:
+authentication failed earlier.
+
+The VM's matching server/type/port/username succeeds with authentication status 0.
+The trace does not establish *why* Delta's authentication is refused: the saved
+password was not compared, and a provider-side account or source-IP restriction
+can also reject authentication. Verify Delta's saved credential against the
+working configuration, then check IPRaft's account/access restrictions if the
+credential is correct. Do not relax TLS validation or change DNS to address this
+authentication failure.
+
+Two Mimo fixes remain separate from the credential/provider issue: show an
+upstream authentication failure instead of blaming provider TLS, and invalidate
+the stale gate receipt so failed verification settles without a repeated firewall
+reconciliation error. The reason the production engine warning was absent despite
+the wire-level authentication failure remains a diagnostic coverage gap; it must
+not be inferred to be the CONNECT-REP bug.
+
+[Sanitized cause investigation](../Tests/ReleaseEvidence/v3.1-build13/ipraft-cause-investigation-20261204.json).
+
+
+### 3.2 implementation following password confirmation
+
+The user confirmed that the rejected Delta credential was a password error.
+Mimo 3.2 tests a candidate's native TCP connection and SOCKS5 authentication /
+CONNECT status (or HTTP CONNECT / 407) before saving an active change. Failure
+retains the working selection and does not spend IP-provider quota. The engine
+binary is unchanged; a proxy that changes behavior after admission can still
+fail during normal verification. TLS validation remains enabled.
+
+Completed gate requests now relinquish their reusable receipt. The original
+failed reproduction and before/after evidence remain; the redundant one-off
+cause-investigation driver was replaced by the repeatable
+[installed admission/recovery tests](../Tests/MimoServiceTests/TransportDiagnostics/proxy-preflight-vm.py).
+See [3.2 release checks](MIMO_V3_2_RELEASE_CHECKS.md) for current qualification.

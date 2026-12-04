@@ -1,0 +1,210 @@
+{
+  "admission": [
+    {
+      "case": "socks-auth",
+      "passed": true,
+      "failure": "proxyAuthentication",
+      "seconds": 0.171,
+      "stages": [
+        "auth-rejected"
+      ],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true
+    },
+    {
+      "case": "http-auth",
+      "passed": true,
+      "failure": "proxyAuthentication",
+      "seconds": 0.331,
+      "stages": [
+        "http407"
+      ],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true
+    },
+    {
+      "case": "connect-reply",
+      "passed": true,
+      "failure": "proxyTunnelRejected",
+      "seconds": 0.296,
+      "stages": [
+        "auth-accepted",
+        "connect-5"
+      ],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true
+    },
+    {
+      "case": "closed",
+      "passed": true,
+      "failure": "proxyClosed",
+      "seconds": 0.317,
+      "stages": [],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true
+    },
+    {
+      "case": "timeout",
+      "passed": true,
+      "failure": "proxyTimeout",
+      "seconds": 5.371,
+      "stages": [],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true
+    },
+    {
+      "case": "closed-port",
+      "passed": true,
+      "failure": "proxyTimeout"
+    },
+    {
+      "case": "settled-approved",
+      "passed": true,
+      "seconds": 37.7,
+      "samples": 18,
+      "unexpected_events": 0
+    }
+  ],
+  "recovery": {
+    "passed": true,
+    "settled_seconds": 44.5,
+    "samples": 18,
+    "probe_permission_removed": true,
+    "retry_from_blocked": true,
+    "preflight_stages": [
+      "auth-accepted",
+      "connect-0",
+      "auth-rejected",
+      "auth-rejected",
+      "auth-rejected",
+      "auth-rejected",
+      "auth-rejected",
+      "auth-rejected",
+      "auth-rejected",
+      "auth-rejected"
+    ]
+  },
+  "rapid": {
+    "passed": true,
+    "seconds": 37.8,
+    "outcome": "cancelled",
+    "selection_retained": true,
+    "samples": 18,
+    "unexpected_events": 0
+  },
+  "matrix": [
+    {
+      "case": "global-ipv4-authentication",
+      "passed": true,
+      "failure": "proxyAuthentication",
+      "seconds": 0.187,
+      "stages": [
+        "auth-rejected"
+      ],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true,
+      "mode": "global",
+      "family": "ipv4",
+      "settled": {
+        "seconds": 37.8,
+        "samples": 18,
+        "unexpected_events": 0
+      }
+    },
+    {
+      "case": "rule-dual-authentication",
+      "passed": true,
+      "failure": "proxyAuthentication",
+      "seconds": 0.203,
+      "stages": [
+        "auth-rejected"
+      ],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true,
+      "mode": "rule",
+      "family": "dual",
+      "settled": {
+        "seconds": 37.8,
+        "samples": 18,
+        "unexpected_events": 0
+      }
+    },
+    {
+      "case": "global-dual-authentication",
+      "passed": true,
+      "failure": "proxyAuthentication",
+      "seconds": 0.486,
+      "stages": [
+        "auth-rejected"
+      ],
+      "unchanged_configuration": true,
+      "unchanged_firewall": true,
+      "mode": "global",
+      "family": "dual",
+      "settled": {
+        "seconds": 37.9,
+        "samples": 18,
+        "unexpected_events": 0
+      }
+    },
+    {
+      "case": "protected-recovery-after-rapid-Direct",
+      "passed": true,
+      "seconds": 37.8,
+      "samples": 18,
+      "unexpected_events": 0
+    }
+  ],
+  "local": {
+    "shared_tests_passed": 259,
+    "new_handshake_tests": 11,
+    "service_atomicity_controls": "passed",
+    "gate_receipt_regression": "passed",
+    "reply_tracer_controls": "passed"
+  },
+  "ui": {
+    "dashboard_fits_without_scrolling": "confirmed by user on mimo-vm",
+    "automated_native_clicks": "blocked: CUA noWindowsAvailable",
+    "small_screen_layout": "code reviewed; no new live resize qualification"
+  },
+  "attempts": [
+    {
+      "case": "closed native port",
+      "initial": "expected refusal; OS returned timeout",
+      "resolution": "accept and report actual socket outcome; do not claim a refused-port observation"
+    },
+    {
+      "case": "settled blocked policy",
+      "initial": "unlocked read of PF and guard receipt crossed a legitimate native-policy update",
+      "resolution": "sample under the production mutation lock; repeat passed"
+    },
+    {
+      "case": "preflight from existing provider cooldown",
+      "initial": "cycle-busy admission prevented testing a replacement",
+      "resolution": "exclude actual pending IO/transition instead; retain generation and mutation fences; installed blocked recovery passed"
+    }
+  ],
+  "artifacts": {
+    "version": "3.2",
+    "build": "14",
+    "manifest_and_checksums_match": true,
+    "signature_verified": true,
+    "no_local_configuration_or_test_helpers_in_archive": true,
+    "core_sha256": "1d3b7a401724a30e66bc890de653abe12194effca861d57b230f642eee1fb37e",
+    "assets": {
+      "Mimo-3.2.pkg": "ca2195faba0a6dd2d2b8d3d826a452ae4542d211f3cbda26933f4607da9eeca7",
+      "Mimo-3.2.zip": "51b8b6b9932e0f3f42fb7f66bd74dcd4e2622550aad6558c07233bb0aec3e690"
+    }
+  },
+  "released_preflight": {
+    "failure": "proxyClosed",
+    "released_before_test": true,
+    "original_selected": false,
+    "released_after_test": true
+  },
+  "requested_final_vm_state": {
+    "mode": "rule",
+    "family": "ipv4",
+    "proxy": "ProxySocks5"
+  }
+}

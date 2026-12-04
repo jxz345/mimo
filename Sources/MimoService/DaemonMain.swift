@@ -268,8 +268,8 @@ enum DaemonMain {
                 Task { @MainActor in
                     for _ in 0..<5 {
                         if let response = try? await DaemonRPC.call(DaemonRequest(.state), timeout: 2),
-                           response.state?.build == "3.1" {
-                            print("Background service 3.1 responds to XPC.")
+                           response.state?.build == "3.2" {
+                            print("Background service 3.2 responds to XPC.")
                             exit(0)
                         }
                         try? await Task.sleep(for: .milliseconds(300))

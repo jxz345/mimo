@@ -113,6 +113,11 @@ public enum EventLogLine {
         case "shared_settings_initialized": return "Shared settings imported"
         case "shared_settings_changed": return "Shared settings changed"
         case "shared_credential_changed": return "Shared credential updated"
+        case "mimo_proxy_test_started": return "Testing proxy connection and authentication · current selection retained"
+        case "mimo_proxy_test_reply": return "Proxy test · \(fields["stage"] ?? "reply") · status \(fields["code"] ?? "unknown")"
+        case "mimo_proxy_test_passed": return "Proxy connection test passed · \(fields["duration_ms"] ?? "?") ms · ready to switch"
+        case "mimo_proxy_test_failed":
+            return "Proxy switch cancelled · " + (fields["reason"].flatMap(DaemonFailure.init(rawValue:))?.localizedDescription ?? "Test interrupted; current proxy retained.")
         case "mimo_proxy_catalog_changed":
             let action = switch fields["operation"] {
             case "saveProxy": "Proxy saved"

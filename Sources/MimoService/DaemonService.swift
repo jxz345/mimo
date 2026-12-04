@@ -22,6 +22,8 @@ final class DaemonService: NSObject, NSXPCListenerDelegate {
     private let controls = MimoControlQueue()
     private let modeIntents = MimoModeIntentOrder()
     private let authorize: @Sendable (Data?) -> Bool
+    private let proxyTest: @MainActor (ClashProxySettings, MimoGateRequest, UUID) async throws -> Void
+    private var proxyTestCancellation: MimoGateRequest?
     private let credentialMigrationWarning: String?
     private var routingConfiguration: MimoConfiguration
     private let routing: MimoCoordinator?
@@ -31,9 +33,14 @@ final class DaemonService: NSObject, NSXPCListenerDelegate {
     init(storage: FilePreferenceStorage, observeSystem: Bool = true, supervisor: MimoSupervisor? = nil,
          credentials: any CredentialBackend = MimoLegacyCredentials(),
          client: any PublicIPLookupClientProtocol = PublicIPLookupClient(),
+         proxyTest: (@MainActor (ClashProxySettings, MimoGateRequest, UUID) async throws -> Void)? = nil,
          authorize: @escaping @Sendable (Data?) -> Bool = ServiceAuthorization.validate) throws {
         self.storage = storage
         self.authorize = authorize
+        self.proxyTest = proxyTest ?? { proxy, cancellation, request in
+            guard let supervisor else { throw DaemonFailure.unavailable }
+            try await supervisor.testProxy(proxy, cancellation: cancellation, request: request)
+        }
         let cleaned = try MimoLocalSettings.migrate(storage, legacy: credentials)
         credentialMigrationWarning = cleaned ? nil : "Credentials saved locally. Legacy Keychain cleanup needs retry after restarting core."
         try MimoLocalSettings.migrateMonitoring(storage)
@@ -217,6 +224,9 @@ final class DaemonService: NSObject, NSXPCListenerDelegate {
                 return DaemonResponse(state: state(for: uid), failure: .modeIntentCapacity)
             }
         }
+        // Only an admitted, authenticated mode intent may cancel another test.
+        // Direct remains an escape path even when the candidate socket stalls.
+        if queuedMode == .direct { proxyTestCancellation?.cancel() }
         if humanControl { engine.holdForControl() }
         defer { if humanControl { engine.releaseControl() } }
         do {
@@ -410,6 +420,33 @@ final class DaemonService: NSObject, NSXPCListenerDelegate {
                 next.proxies = entries
                 next = try next.validated()
                 guard !next.mode.requiresVerification || next.proxy != nil else { throw DaemonFailure.invalidRequest }
+                let candidatePassword = next.activeProxyID.flatMap { passwords[$0] } ?? ""
+                let changedProxy = next.activeProxyID != routingConfiguration.activeProxyID ||
+                    next.proxy != routingConfiguration.proxy || candidatePassword != (previousPassword ?? "")
+                if let candidate = next.proxy, changedProxy {
+                    let cancellation = MimoGateRequest()
+                    proxyTestCancellation = cancellation
+                    defer { proxyTestCancellation = nil }
+                    let start = ContinuousClock.now
+                    RuntimeLog.shared.info("mimo_proxy_test_started", fields: ["request": controlRequestID.uuidString,
+                        "protocol": candidate.type.rawValue, "mode": routingConfiguration.mode.rawValue])
+                    do {
+                        try await proxyTest(try candidate.settings(password: candidatePassword), cancellation, controlRequestID)
+                        guard !cancellation.isCancelled else { throw CancellationError() }
+                        let elapsed = start.duration(to: .now).components
+                        RuntimeLog.shared.info("mimo_proxy_test_passed", fields: ["request": controlRequestID.uuidString,
+                            "duration_ms": String(elapsed.seconds * 1000 + elapsed.attoseconds / 1_000_000_000_000_000)])
+                    } catch {
+                        RuntimeLog.shared.info("mimo_proxy_test_failed", fields: ["request": controlRequestID.uuidString,
+                            "reason": (error as? DaemonFailure)?.rawValue ?? (error is CancellationError ? "cancelled" : "unavailable")])
+                        if error is CancellationError {
+                            var response = DaemonResponse(state: state(for: uid))
+                            response.controlOutcome = .cancelled
+                            return response
+                        }
+                        throw (error as? DaemonFailure) ?? DaemonFailure.proxyNetwork
+                    }
+                }
                 let affectsRouting = next.mode != routingConfiguration.mode ||
                     (next.mode.requiresVerification && (next.networkFamily != routingConfiguration.networkFamily ||
                         next.proxy != routingConfiguration.proxy ||
@@ -468,7 +505,7 @@ final class DaemonService: NSObject, NSXPCListenerDelegate {
         let cooldowns = Dictionary(uniqueKeysWithValues: ProviderID.allCases.compactMap { provider in
             engine.pausedUntil(provider).map { (provider, $0) }
         })
-        var result = DaemonState(instanceID: instanceID, build: "3.1", initialized: initialized, revision: revision,
+        var result = DaemonState(instanceID: instanceID, build: "3.2", initialized: initialized, revision: revision,
                            settings: settings, presentation: presentation, snapshot: engine.snapshot, status: engine.status,
                            indicators: engine.indicators, authorizationState: currentAuthorization,
                            providerHealth: engine.providerHealth, budget: engine.lookupBudget, nextProvider: engine.preferences.provider, cooldowns: cooldowns,

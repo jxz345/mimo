@@ -1,10 +1,47 @@
 # Mimo event-driven workflows
 
-Current v3 implementation, updated 2026-11-28. Qualification is tracked separately
+Current v3 implementation, updated 2026-12-04. Qualification is tracked separately
 in [MIMO_3_0_IMPLEMENTATION.md](MIMO_3_0_IMPLEMENTATION.md); this document is not a
 claim that every physical scenario has passed. The v3 plan contains its own
 adapted workflow specification and does not depend on historical versions of
 this file.
+
+## 3.2 proxy-switch admission and firewall receipts
+
+The authenticated, serialized core control queue owns proxy selection and active
+credential/endpoint edits. Before saving or invalidating the current lookup, it
+runs a bounded native TCP preflight: SOCKS5 method → optional username/password
+authentication → CONNECT, or HTTP CONNECT with 407 classified as authentication.
+The fixed tunnel target is `1.1.1.1:443`; the connection closes without sending
+TLS/HTTP traffic through it. This validates the proxy path, not exit-IP policy.
+
+On an approved Rule/Global path, existing access remains open during admission.
+Direct remains Direct. A settled blocked path stays blocked: core borrows only
+one runtime-group TCP permission (`mimo:preflight:proxy`) at a time, preserving
+incoming and native VPN permissions. Hostname resolution first borrows the fixed
+bootstrap DoH endpoint, then replaces it with the resolved candidate. Finally
+restores the previous rules only if the same mutation still owns them. A newer
+network/sleep closure, repair or Direct release supersedes cleanup; it cannot be
+overwritten by an old test. Infrastructure work is deferred during the bounded
+borrow and reconciled afterward; no exit check is caused by that reconciliation.
+
+Rejected tests publish a specific error without changing selection, revision,
+credentials, profile, provider cooldowns or quota. Numeric protocol replies and
+started/passed/failed events share a request UUID; raw headers, endpoints and
+credentials are omitted. Inactive edits and None do not dial. An admitted Direct
+request cancels pending preflight before joining the ordinary control queue.
+After success, existing block-before-change and fresh IPv4 approval apply to
+protected modes; Direct saves the selection without opening a protected path.
+
+Completed application-gate receipts are never reused as fresh revocations.
+Concurrent close requests can still join in-flight work; a close requested after
+probe permission must execute again. This fixes the reproduced blocked/readback
+disagreement without weakening the barrier or ignoring native-policy failures.
+
+Sources: `DaemonService.swift`, `MimoProxyHandshake.swift`,
+`MimoProxyPreflight.swift`, `MimoProxyPreflightPolicy.swift`, `MimoGateRequest.swift`.
+Validation and remaining qualifications: [3.2 checks](MIMO_V3_2_RELEASE_CHECKS.md).
+Earlier workflow/test records below retain their original dates and artifact scope.
 
 The observation workflow below is implemented locally; qualification is reported
 separately. The [earlier native Refresh audit](MIMO_REFRESH_EVENT_AUDIT.md) describes
@@ -1093,3 +1130,23 @@ Sources: [lookup diagnostics](../Sources/MimoShared/LookupTransportDiagnostics.s
 [coordinator](../Sources/MimoService/MimoCoordinator.swift),
 [native-policy diagnostics](../Sources/MimoService/MimoSystemRuntime.swift).
 Validation and limitations: [IPRaft investigation](MIMO_IPRAFT_TLS_INVESTIGATION.md).
+
+### December 4 failure diagnosis (not a shipped correction)
+
+Build-13 Delta logs and a targeted installed-VM failure demonstrate that a
+failed private probe can leave verification rules installed while the logical
+state is blocked. The blocked native-transport refresh then rejects the owned
+readback at `blocked_shape`. The production gate request queue can reuse a
+completed close receipt after probe permission was granted; the new
+[receipt regression](../Tests/MimoServiceTests/TransportDiagnostics/gate-receipt-repro.swift)
+fails on that lifetime violation. This is a known exception to the intended
+quiet settled-failure workflow, not an accepted behavior or an implemented fix.
+Separately, the pinned SOCKS client ignores the CONNECT reply status, so a proxy
+rejection can be reported as a TLS close with no engine warning.
+
+The optional [incoming SOCKS reply trace](../Scripts/diagnose-socks-replies.py)
+adds no daemon or event trigger and changes no permissions or network settings.
+Its sudo requirement is for packet observation only. Explicit user reproduction
+still follows the normal proxy-selection/manual-refresh workflows. See the
+[cause investigation](MIMO_IPRAFT_TLS_INVESTIGATION.md) for observed failures,
+restoration limits, source reasoning and sanitized evidence.

@@ -1,0 +1,180 @@
+{
+  "date_utc": "2026-12-04",
+  "inspection": "read-only Delta identity, XPC state/events, macOS unified logs; no active provider probes or runtime changes",
+  "checks_completed": 3,
+  "checks_planned": 3,
+  "runtime_tests_run": 0,
+  "identity": {
+    "captured_utc": "2026-12-04T04:13:24.110973+00:00",
+    "host": "delta.local",
+    "version": "3.1",
+    "build": "13",
+    "binaries": [
+      {
+        "path": "/Applications/Mimo.app/Contents/MacOS/mimo-core",
+        "sha256": "3c0f52423ce661f515d4bc36d7066dd58167211823492f55801377779ea10e69",
+        "mtime_utc": "2026-12-04T03:42:11+00:00"
+      },
+      {
+        "path": "/Library/PrivilegedHelperTools/mimo-core",
+        "sha256": "3c0f52423ce661f515d4bc36d7066dd58167211823492f55801377779ea10e69",
+        "mtime_utc": "2026-12-04T04:11:53.054039+00:00"
+      },
+      {
+        "path": "/Library/Application Support/Mimo/LaunchHelpers/mimo-core-supervisor",
+        "sha256": "3c0f52423ce661f515d4bc36d7066dd58167211823492f55801377779ea10e69",
+        "mtime_utc": "2026-12-04T04:11:53.057760+00:00"
+      },
+      {
+        "path": "/Library/Application Support/Mimo/LaunchHelpers/mimo-core-heartbeat",
+        "sha256": "3c0f52423ce661f515d4bc36d7066dd58167211823492f55801377779ea10e69",
+        "mtime_utc": "2026-12-04T04:11:53.062552+00:00"
+      }
+    ]
+  },
+  "receipt_install_utc": "2026-12-04T04:12:11Z",
+  "installed_tap_commit": "dc4d4fec42fb8a3abb7e7e4a6135cb60da751535",
+  "failed_requests": [
+    {
+      "timestamp_utc": "2026-12-04T04:12:31.105Z",
+      "provider": "ipapiIs",
+      "lookup": "5773D8CB-237D-4BD0-8FBA-773BD6A29C3E",
+      "trigger": "settings_changed",
+      "proxy": "IPRaft - SG",
+      "mode": "rule",
+      "family": "ipv4",
+      "path": "private_proxy_probe",
+      "duration_ms": 325,
+      "error_domain": "NSURLErrorDomain",
+      "error_code": -1200,
+      "stream_domain": 3,
+      "stream_code": -9816,
+      "engine_warnings": 0,
+      "engine_warnings_dropped": 0
+    },
+    {
+      "timestamp_utc": "2026-12-04T04:12:32.590Z",
+      "provider": "ipapiCo",
+      "lookup": "9ABD8307-D2A9-48A3-887F-4262BE04E8AE",
+      "trigger": "recheck",
+      "proxy": "IPRaft - SG",
+      "mode": "rule",
+      "family": "ipv4",
+      "path": "private_proxy_probe",
+      "duration_ms": 319,
+      "error_domain": "NSURLErrorDomain",
+      "error_code": -1200,
+      "stream_domain": 3,
+      "stream_code": -9816,
+      "engine_warnings": 0,
+      "engine_warnings_dropped": 0
+    },
+    {
+      "timestamp_utc": "2026-12-04T04:12:36.451Z",
+      "provider": "ipapiCo",
+      "lookup": "30582F16-791F-4646-BEA9-CA8C4F25F1C5",
+      "trigger": "manual",
+      "proxy": "IPRaft - SG",
+      "mode": "rule",
+      "family": "ipv4",
+      "path": "private_proxy_probe",
+      "duration_ms": 247,
+      "error_domain": "NSURLErrorDomain",
+      "error_code": -1200,
+      "stream_domain": 3,
+      "stream_code": -9816,
+      "engine_warnings": 0,
+      "engine_warnings_dropped": 0
+    },
+    {
+      "timestamp_utc": "2026-12-04T04:12:38.724Z",
+      "provider": "ipapiCo",
+      "lookup": "261535DF-309C-433C-A363-35A35E9EEDAD",
+      "trigger": "manual",
+      "proxy": "IPRaft - SG",
+      "mode": "rule",
+      "family": "ipv4",
+      "path": "private_proxy_probe",
+      "duration_ms": 327,
+      "error_domain": "NSURLErrorDomain",
+      "error_code": -1200,
+      "stream_domain": 3,
+      "stream_code": -9816,
+      "engine_warnings": 0,
+      "engine_warnings_dropped": 0
+    }
+  ],
+  "successful_transport_metrics": [
+    {
+      "timestamp_utc": "2026-12-04T04:12:09.679Z",
+      "provider": "ipapiIs",
+      "lookup": "08EEFF35-F44D-4CA5-B9CD-A4318CFFC131",
+      "http_status": "200",
+      "tls_version_raw": "772",
+      "tls_completed": "true",
+      "proxy_reported": "true"
+    },
+    {
+      "timestamp_utc": "2026-12-04T04:12:48.263Z",
+      "provider": "ipapiCo",
+      "lookup": "E1666832-77AF-48CF-BDC3-6F49A69D3802",
+      "http_status": "200",
+      "tls_version_raw": "772",
+      "tls_completed": "true",
+      "proxy_reported": "true"
+    },
+    {
+      "timestamp_utc": "2026-12-04T04:12:51.147Z",
+      "provider": "ipapiCo",
+      "lookup": "7FF78B32-9F66-4508-AB20-3593E6EC51C4",
+      "http_status": "200",
+      "tls_version_raw": "772",
+      "tls_completed": "true",
+      "proxy_reported": "true"
+    }
+  ],
+  "native_policy_rejections": {
+    "count": 9,
+    "first_utc": "2026-12-04T04:12:33.251Z",
+    "last_utc": "2026-12-04T04:12:44.950Z",
+    "check_counts": {
+      "blocked_shape": 9
+    },
+    "all_state_blocked": true,
+    "all_expected_equal_live": true,
+    "paired_native_policy_failed": 9,
+    "paired_blocked_transport_failed": 9
+  },
+  "unified_log_signature": {
+    "error_domain": "NSURLErrorDomain",
+    "code": -1200,
+    "ssl_code": -9816,
+    "failed_connection_state": "TLS client read_server_hello",
+    "certificate_trust_failure_established": false,
+    "closing_component": "not established"
+  },
+  "interpretation": [
+    "The selected IPRaft path fails rapidly across two providers; other selected proxy succeeds before and after.",
+    "URLSession missing connect/TLS metrics on failure does not prove native bypass or absence of a proxy connection.",
+    "Zero engine warnings with connected stream and zero drops does not exclude the known SOCKS reply handling blind spot.",
+    "Blocked native-policy refresh rejects the unchanged owned rules at blocked_shape; this identifies an internal lifecycle/validator mismatch rather than evidence of another user modifying PF.",
+    "The first TLS failure precedes the first native-policy rejection; the rejection loop is not established as the initial TLS cause.",
+    "Cached completed gate reuse after granting the private probe remains a source-supported hypothesis, not a captured live rule-body proof."
+  ],
+  "state_at_capture": {
+    "mode": "rule",
+    "family": "ipv4",
+    "phase": "active",
+    "selected_proxy": "Miyaip-SG"
+  },
+  "raw_evidence_hashes": {
+    "events.private.json": "3fd8ef775b913b573d1ac428b7a0ba395bf25e4d0bea9865d679d75e2fb1cdf5",
+    "events.private.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity.json": "041d2938dad0245a2837235667fcbffd4ae7e7dfd75133a834fec9146cfbc5b6",
+    "rows.private.json": "103efb6cfda16917e88ac51650d2003f485537994f860aaf4c5d52176939803e",
+    "state.private.json": "b3e99ba97022a714ca5e6fb8913bca62c0fbaf2ffe7fdf9e0a39e668f90969c5",
+    "state.private.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unified.private.json": "4cd88b082c145662f4532dec2b545731e575fd9e2ee5f8f4651f75cfe539bbc4",
+    "unified.private.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

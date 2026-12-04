@@ -205,6 +205,8 @@ public struct DaemonRequest: Codable, Sendable {
 
 public enum DaemonFailure: String, Error, Codable, LocalizedError, Sendable {
     case unavailable, incompatible, unauthorized, conflict, invalidRequest, storage, credential, alreadyInitialized, modeIntentCapacity
+    case proxyAuthentication, proxyMethod, proxyProtocol, proxyTunnelRejected, proxyClosed
+    case proxyTimeout, proxyRefused, proxyNetwork, proxyDNS, proxyTestBusy, proxyCredentialFormat
     public var errorDescription: String? {
         switch self {
         case .unavailable: "The background service is unavailable. Install or repair it in the dashboard."
@@ -216,6 +218,17 @@ public enum DaemonFailure: String, Error, Codable, LocalizedError, Sendable {
         case .storage: "The background service could not save its state. Check the service log."
         case .credential: "The saved credential could not be loaded or updated. Check the credential status and try again."
         case .alreadyInitialized: "Shared settings have already been initialized and were not overwritten."
+        case .proxyAuthentication: "The proxy rejected authentication. Check its username and password. The current proxy was not changed."
+        case .proxyMethod: "The proxy did not accept the configured authentication method. Check its type and credentials. The current proxy was not changed."
+        case .proxyProtocol: "The server did not return a valid proxy response. Check the proxy type and port. The current proxy was not changed."
+        case .proxyTunnelRejected: "The proxy rejected the test connection to 1.1.1.1:443. Check its access policy or upstream connectivity. The current proxy was not changed."
+        case .proxyClosed: "The proxy closed the connection before its test completed. The current proxy was not changed."
+        case .proxyTimeout: "The proxy connection test timed out. Check that the server is reachable. The current proxy was not changed."
+        case .proxyRefused: "The proxy server refused the connection. Check its port and whether the service is running. The current proxy was not changed."
+        case .proxyNetwork: "The proxy could not be reached through the native network. Check network connectivity. The current proxy was not changed."
+        case .proxyDNS: "The proxy hostname could not be resolved through bootstrap DNS. The current proxy was not changed."
+        case .proxyTestBusy: "The network is changing. Wait for the transition to finish, or select Direct, then retry the proxy switch."
+        case .proxyCredentialFormat: "The proxy credentials cannot be encoded for this protocol. SOCKS5 fields must be at most 255 UTF-8 bytes; HTTP usernames cannot contain a colon. The current proxy was not changed."
         }
     }
 }

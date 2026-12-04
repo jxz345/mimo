@@ -5,6 +5,10 @@ import Security
 struct ServiceTests {
     @MainActor
     static func main() async throws {
+        if CommandLine.arguments.contains("--proxy-preflight") {
+            try await MimoProxyPreflightTests.run(URL(fileURLWithPath: CommandLine.arguments[1]))
+            return
+        }
         try await MimoInfrastructureTests.run()
         try MimoSessionDisplayTests.run()
         if CommandLine.arguments.contains("--cycle-regression") {
@@ -60,7 +64,7 @@ struct ServiceTests {
         let client = RecordingLookup()
         try storage.update(["service.routing": JSONEncoder().encode(MimoConfiguration())])
         let credentials = MemorySystemCredentials()
-        let service = try DaemonService(storage: storage, observeSystem: false, credentials: credentials, client: client,
+        let service = try DaemonService(storage: storage, observeSystem: false, credentials: credentials, client: client, proxyTest: { _, _, _ in },
                                         authorize: { $0 == Data("authorized".utf8) })
         require(!service.state(for: 501).initialized, "new service must await explicit initialization")
         require(await client.count == 0, "uninitialized service must not spend quota")

@@ -42,6 +42,7 @@ final class MimoSupervisor: NSObject, NSXPCListenerDelegate {
     private var configurationKnown = false
     private var deferredNetworkReasons = Set<String>()
     private var stopping = false
+    private var proxyTestInProgress = false
     private var protectedClosureID = UUID()
     private var protectedClosureTask: Task<Void, Never>?
     private var activeProtectedLease: MimoProtectedLease?
@@ -59,6 +60,28 @@ final class MimoSupervisor: NSObject, NSXPCListenerDelegate {
     private lazy var powerGuard = MimoPowerGuard { [weak self] reason in self?.networkChanged(reason) }
     private lazy var sessionObserver = MimoSessionObserver(powerGuard: powerGuard) { [weak self] reason in self?.networkChanged(reason) }
     private var verificationPowerEpoch: UInt64?
+
+    func testProxy(_ proxy: ClashProxySettings, cancellation: MimoGateRequest, request: UUID) async throws {
+        guard !proxyTestInProgress, !operationPending, directRestorationTask == nil,
+              [.active, .blocked].contains(policy.state.phase) else {
+            RuntimeLog.shared.info("mimo_proxy_test_deferred", fields: ["request": request.uuidString,
+                "phase": policy.state.phase.rawValue, "operationPending": String(operationPending),
+                "directPending": String(directRestorationTask != nil), "testPending": String(proxyTestInProgress)])
+            throw DaemonFailure.proxyTestBusy
+        }
+        // A settled blocked state may retain a cycle while all providers are
+        // paused. Testing a replacement must remain possible in that state.
+        // Phase and physical IO ownership exclude actual profile preparation;
+        // generation and PF mutation ownership reject a later network change.
+        let testingGeneration = generation
+        proxyTestInProgress = true
+        defer {
+            proxyTestInProgress = false
+            requestInfrastructureReconciliation("proxy_test_finished")
+        }
+        try await runtime.testProxy(proxy, cancellation: cancellation, request: request)
+        guard generation == testingGeneration else { throw DaemonFailure.proxyTestBusy }
+    }
     func start() {
         powerGuard.start()
 #if MIMO_VM_ACCEPTANCE
@@ -126,7 +149,7 @@ final class MimoSupervisor: NSObject, NSXPCListenerDelegate {
             while !Task.isCancelled {
                 guard let self else { return }
                 var outcome = MimoInfrastructureCheckOutcome.superseded
-                if !self.runtime.maintenanceActive, self.directRestorationTask == nil {
+                if !self.runtime.maintenanceActive, self.directRestorationTask == nil, !self.proxyTestInProgress {
                     let inspectionGeneration = self.generation
                     do {
                         outcome = try await self.runtime.repairInfrastructure(generation: inspectionGeneration)

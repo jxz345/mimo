@@ -79,6 +79,27 @@ final class MimoSystemRuntime {
     var hasProtectedOwnership: Bool { protectedLease != nil || protectedWorkCount != 0 || nativePolicyWorkCount != 0 }
     var protectedIOBusy: Bool { protectedWorkCount != 0 }
 
+    func testProxy(_ proxy: ClashProxySettings, cancellation: MimoGateRequest, request: UUID) async throws {
+        guard !protectedIOBusy, !maintenanceActive, !infrastructureRepairPending else { throw DaemonFailure.proxyTestBusy }
+        cancelNativePolicyUpdates()
+        protectedWorkCount += 1
+        defer { protectedWorkCount -= 1 }
+        let group = self.group
+        guard let result = await protectedQueue.run({ Result {
+            let scope = try MimoProxyPreflightPolicy(group: group, cancellation: cancellation)
+            let outcome = Result {
+                try MimoProxyPreflight.run(proxy, cancellation: cancellation, check: { try scope.check() },
+                    permit: { try scope.permit(address: $0, port: $1) }, status: { stage, code in
+                        RuntimeLog.shared.info("mimo_proxy_test_reply", fields: ["request": request.uuidString,
+                            "stage": stage, "code": String(code)])
+                    })
+            }
+            try scope.restore()
+            try outcome.get()
+        } }) else { throw CancellationError() }
+        try result.get()
+    }
+
     private var infrastructureEpoch: UInt64 = 0
     private var infrastructureInspection: MimoInfrastructureInspection?
     private(set) var latestPFHealthReceipt: MimoPFHealthReceipt?

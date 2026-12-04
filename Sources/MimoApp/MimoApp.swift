@@ -192,7 +192,7 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
         // the narrow card layout must not inflate the current window height.
         hostingController.sizingOptions = []
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 1040, height: 640),
+            contentRect: NSRect(x: 0, y: 0, width: 1040, height: 800),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
@@ -200,7 +200,7 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
         window.identifier = NSUserInterfaceItemIdentifier("mimo-dashboard")
         window.title = "Mimo"
         window.contentViewController = hostingController
-        window.setContentSize(NSSize(width: 1040, height: 640))
+        window.setContentSize(NSSize(width: 1040, height: 800))
         // Keep all mode controls visible. Narrower sizes clip the shared
         // toolbar, including the recovery controls, before content can scroll.
         window.contentMinSize = NSSize(width: 880, height: 520)
@@ -213,14 +213,14 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
         let restored = window.setFrameUsingName("MimoDashboard")
         window.setFrameAutosaveName("MimoDashboard")
         if restored {
-            // Trim old standard-width frames, including those previously enlarged
-            // by hosting minimums. Preserve their top edge and custom widths.
+            // Migrate the old default once. Preserve deliberate custom sizing;
+            // fit the larger dashboard to the actual screen below.
             let contentSize = window.contentRect(forFrameRect: window.frame).size
-            if abs(contentSize.width - 1040) < 1 && contentSize.height > 640 {
-                let excessHeight = contentSize.height - 640
+            if abs(contentSize.width - 1040) < 1 && abs(contentSize.height - 640) < 1 {
+                let extraHeight: CGFloat = 160
                 var frame = window.frame
-                frame.origin.y += excessHeight
-                frame.size.height -= excessHeight
+                frame.origin.y -= extraHeight
+                frame.size.height += extraHeight
                 window.setFrame(frame, display: false)
             }
             keepWindowOnScreen(window)

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-04",
+  "scope": "Delta read-only; active diagnostics in mimo-vm only; no app/engine code changes",
+  "planned_diagnostic_checks": 4,
+  "completed_diagnostic_checks": 4,
+  "configuration_comparison": {
+    "app_build": "13",
+    "core_and_engine_match": true,
+    "proxy_server_port_type_username_match": true,
+    "passwords_compared": false
+  },
+  "actual_VM_upstream_replies": [
+    {
+      "provider": "ipapi.co",
+      "version": 5,
+      "method": 2,
+      "auth_status": 0,
+      "connect_reply": 0
+    },
+    {
+      "provider": "api.ipapi.is",
+      "version": 5,
+      "method": 2,
+      "auth_status": 0,
+      "connect_reply": 0
+    }
+  ],
+  "controlled_failure": {
+    "fixture_replies": 16,
+    "settled_seconds": 35.8,
+    "native_policy_rejections": 24,
+    "blocked_transport_failures": 24,
+    "tls_error_codes": [
+      "-9816"
+    ],
+    "engine_warnings": 0,
+    "snapshot_count": 35,
+    "every_live_equals_expected": false,
+    "every_gate_blocked": true,
+    "probe_policy_retained": false,
+    "transition_policy_installed": true,
+    "close_epoch_changes_in_settled_window": 2
+  },
+  "qualification": {
+    "observation_included_provider_rotation": true,
+    "probe_policy_snapshot_count": 33,
+    "transition_policy_snapshot_count": 2,
+    "native_rejection_expected_live_equal": true,
+    "rejection_checks": {
+      "blocked_shape": 24
+    }
+  },
+  "gate_receipt_regression": {
+    "fresh_request_control_close_calls": 2,
+    "fresh_request_control_closed": true,
+    "physical_close_calls": 1,
+    "probe_permission_retained": true,
+    "reported_closed": true,
+    "required_invariant_passed": false,
+    "token_reused_after_probe_grant": true,
+    "exit_code": 1
+  },
+  "first_restoration_attempt": {
+    "passed": false,
+    "reason": "returning to original proxy then immediately removing inactive fixture produced conflict and did not reach active within 60 seconds",
+    "recovered_by": "later periodic check",
+    "failure_utc": "2026-12-04T04:26:13.468Z",
+    "recovered_utc": "2026-12-04T04:28:01.403Z",
+    "separate_cause_fully_established": false
+  },
+  "final_restoration": {
+    "seconds": 35.7,
+    "samples": 17,
+    "all_active": true,
+    "all_config_equal": true,
+    "all_settings_equal": true,
+    "credentials_equal": true,
+    "abnormal_events": 0
+  },
+  "reply_trace_validation": {
+    "fragmented_reply_codes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "coalesced_domain_and_TLS": true,
+    "live_VM_success_replies": 3,
+    "live_VM_TLS_records": 3,
+    "raw_packets_saved": false
+  },
+  "Delta_original_TLS_root_cause": "SOCKS5 username/password authentication rejected by the upstream (version 1, status 1 on four flows); no CONNECT reply was observed. Wrong saved password versus provider account/source policy remains unqualified.",
+  "raw_capture_hashes": {
+    "upstream-protocol.json": "27b7cc7060a712364f492a475ae64b66903b9136edea4bae79a0717e4f166b9d",
+    "restoration-events.private.json": "abc850058add77eec18fd93278059d50185836297d3b1fe51e730edca064ee1f",
+    "after-failure-events.private.json": "2e127c77e171b2ee54d2240fbee4611fdfb34dc67cecd2de728b6e72cf6c4fc0",
+    "cause-run.private.log": "6425ca4510a096bfd1a950454c679f22499dc9f3f27e07336593a7678a0ad580",
+    "final-restoration.json": "94baede6521bd47edf15890cee9b14f8601ea36066ed97584751264ce1b79501",
+    "cause-result.json": "91b08d11154864f61cac089b8fcc39ebb477312eaba015dba323e45dc8370d69",
+    "controlled-events.private.json": "0d3dac17cd42ef0d81fa1358b0fd84dfd5da98709831dac788da150d02d012b8",
+    "trace-validation.jsonl": "fb0b903128174d83e4bb1e62defd050c939d34240b8d91390e2edde5fc480635",
+    "controlled-pf-snapshots.json": "808a5c83dbb85bbfed27f2312434c71f8f6759a7818cc8c660ddccc355bb5a00"
+  },
+  "Delta_user_supplied_reply_trace": {
+    "source": "user-pasted output of read-only diagnose-socks-replies.py; no raw packets retained",
+    "interface": "en0",
+    "flows": [
+      {
+        "flow": 1,
+        "auth_time_utc": "2026-12-04T04:32:02.102057+00:00",
+        "method": 2,
+        "auth_version": 1,
+        "auth_status": 1,
+        "server_reset_observed": true
+      },
+      {
+        "flow": 2,
+        "auth_time_utc": "2026-12-04T04:32:02.203217+00:00",
+        "method": 2,
+        "auth_version": 1,
+        "auth_status": 1,
+        "server_reset_observed": true
+      },
+      {
+        "flow": 3,
+        "auth_time_utc": "2026-12-04T04:32:03.616795+00:00",
+        "method": 2,
+        "auth_version": 1,
+        "auth_status": 1,
+        "server_reset_observed": true
+      },
+      {
+        "flow": 4,
+        "auth_time_utc": "2026-12-04T04:32:03.718201+00:00",
+        "method": 2,
+        "auth_version": 1,
+        "auth_status": 1,
+        "server_reset_observed": true
+      }
+    ],
+    "connect_replies_observed": 0,
+    "correlation": "Two failed provider request windows; no socket-to-lookup mapping claimed",
+    "interpretation": "Upstream authentication rejection precedes destination CONNECT and provider TLS. The separate ignored-CONNECT-REP bug is not the cause demonstrated by this Delta trace.",
+    "protocol_reference": "https://www.rfc-editor.org/rfc/rfc1929.html#section-2"
+  },
+  "cleanup": {
+    "temporary_VM_directory_removed": true,
+    "credential_backup_removed_without_export": true,
+    "original_configuration_active": true
+  }
+}

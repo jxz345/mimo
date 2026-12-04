@@ -1,0 +1,66 @@
+{
+  "date_utc": "2026-12-04",
+  "inspection": "read-only; no Delta application/service/network/trust changes",
+  "user_reported_build": "13",
+  "verified_app_build": "12",
+  "installed_core_sha256": "49e2f183814021f35d7fcbfccc44386bbbdd26cced49fbb86b6fbf231ab6495f",
+  "receipt_install_utc": "2026-12-04T04:04:01Z",
+  "installed_tap_commit": "f6afe69205be4a083b53bab5ae25ca4addcde893",
+  "published_build13_tap_commit": "dc4d4fec42fb8a3abb7e7e4a6135cb60da751535",
+  "local_tap_last_fetch_utc": "2026-11-30T10:21:31.850071Z",
+  "new_diagnostic_events": 0,
+  "failed_requests": [
+    {
+      "timestamp": "2026-12-04T04:04:28.683Z",
+      "provider": "ipapiCo",
+      "message": "A TLS error caused the secure connection to fail.",
+      "lookup": "40606C75-BC7F-4618-85D9-9E7C28ABDC84"
+    },
+    {
+      "timestamp": "2026-12-04T04:04:30.221Z",
+      "provider": "ipWhois",
+      "message": "A TLS error caused the secure connection to fail.",
+      "lookup": "552AA6C0-1F4B-4E5D-AC17-EE36BF56B1B5"
+    },
+    {
+      "timestamp": "2026-12-04T04:04:31.787Z",
+      "provider": "ipapiIs",
+      "message": "A TLS error caused the secure connection to fail.",
+      "lookup": "F3F292FB-963B-447E-8E7C-86E34A9DD74C"
+    },
+    {
+      "timestamp": "2026-12-04T04:04:39.637Z",
+      "provider": "ipapiIs",
+      "message": "A TLS error caused the secure connection to fail.",
+      "lookup": "079233D2-0BF4-47EC-A7B7-5C44D3D335B2"
+    }
+  ],
+  "native_policy_failures": 10,
+  "blocking_native_transport_failures": 10,
+  "traffic_opened_utc": [
+    "2026-12-04T04:04:01.383Z",
+    "2026-12-04T04:04:49.422Z"
+  ],
+  "state_at_capture": {
+    "mode": "rule",
+    "family": "ipv4",
+    "phase": "active",
+    "selected_proxy_name": "Miyaip-SG"
+  },
+  "underlying_tls_signature": {
+    "NSURLError": -1200,
+    "SSL": -9816,
+    "closure_before_server_hello": true,
+    "which_component_closed": "not established"
+  },
+  "raw_evidence_hashes": {
+    "events.private.json": "db886019f56038683f8e784ca5296ddb4803957bc6b2b3c06a3365cf87d11a55",
+    "events.private.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rows.private.json": "80198e0ac74ef1edcafbfe821240a02c38657a5f40081cd2380be5349c77db0a",
+    "state.private.json": "e0a3a3ee265a1c79856f7526bfe4095fa34a5d8ecafaa2f29b01314f2e6224f2",
+    "unified-signature.json": "9256748859987424b12d12aa827e0eaec2a4f632835ca241a411b764b56b8750",
+    "unified.private.json": "922b5e620f87324bddff7114143529c2fe027b8bb06772062dcdcc67e5bc8c30",
+    "state.private.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unified.private.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -847,6 +847,12 @@ private struct MimoProxyForm: View {
                         Text(entry.proxy.name).tag(Optional(entry.id))
                     }
                 }.disabled(unavailable || monitor.isChangingSettings)
+                if monitor.isChangingSettings {
+                    HStack(spacing: 8) { ProgressView().controlSize(.small); Text("Applying proxy settings…").font(.callout) }
+                }
+                if let message = monitor.operationError {
+                    Text(message).font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                }
                 ForEach(monitor.routingState.configuration.proxies ?? []) { entry in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
