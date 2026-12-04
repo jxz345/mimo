@@ -141,6 +141,21 @@ dependency_source() {
     }
 }
 
+promote_verified_engine() {
+    # Preserve the exact executable already hash/version checked before closure.
+    # Copying here creates a new inode: macOS may reassess it while the transition
+    # firewall is closed, exhausting core's bounded version check. Promotion does
+    # not skip either validation or the final runtime check, and rollback retains
+    # the previous engine in stage/backup.
+    local engine_identity
+    engine_identity=$(/usr/bin/stat -f '%d:%i' "$1") || return 1
+    /bin/mv -f "$1" "$2" || return 1
+    [ "$(/usr/bin/stat -f '%d:%i' "$2")" = "$engine_identity" ] || {
+        echo 'The verified engine could not be promoted on the same filesystem; installation rolled back.' >&2
+        return 1
+    }
+}
+
 ensure_runtime_group() {
     local record gid attribute value
     if record=$(/usr/bin/dscl . -read /Groups/_mimo 2>/dev/null); then
@@ -718,7 +733,7 @@ install_service() (
     login_installed=1
     /usr/bin/install -o root -g wheel -m 0600 "$stage/app.cdhash" "$APP_IDENTITY" || return 1
     user_name_operation migrate || return 1
-    /usr/bin/install -o root -g wheel -m 0755 "$stage/mihomo" "$RUNTIME/mihomo" || return 1
+    promote_verified_engine "$stage/mihomo" "$RUNTIME/mihomo" || return 1
     /usr/bin/install -o root -g wheel -m 0600 "$stage/engine.sha256" "$RUNTIME/engine.sha256" || return 1
     /usr/bin/install -o root -g wheel -m 0644 "$stage/core.plist" "$PLIST" || return 1
     /usr/bin/install -o root -g wheel -m 0644 "$stage/engine.plist" "$ENGINE_PLIST" || return 1

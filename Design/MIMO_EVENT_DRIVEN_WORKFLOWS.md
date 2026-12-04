@@ -752,7 +752,7 @@ release does not create another settings writer in each GUI.
 | V13 PF/launchd drift or infrastructure timer | Compare expected live phase. Empty active root is a fault; ineffective closed root is a fault. Repair closed and reverify; never recreate old provider/PF children. | Compare live rules with the committed exact tracking snapshot; ordinary address drift uses owned background reconciliation, not closure. Full release removes rules and repair jobs. A stale surviving worker must respect release intent/receipt. |
 | V14 Core/engine Start/Stop/Restart or profile Reload | Confirm closure before destructive mutation; persist explicit service Stop intent. Restart/reload requires verification. Lower-level core Stop leaves independent blocking, not silent Direct. | Respect saved service intent and native networking. Dashboard full deactivation is V15. |
 | V15 Direct, Stop engine and use Direct, uninstall | Cancel old work and execute section 6.3. Stop/uninstall additionally removes all owned privileged services. | Idempotent cleanup; confirmed Stop shows Monitoring only and Activate. Already-clean Direct causes no new guard cycle. |
-| V16 Install/reinstall/upgrade/Activate | Stage/validate, request scoped conflict consent, restore all roles and qualify health; preserve protected mode only with fresh approval. | Previously inactive installations start all services in Direct. No port 18766 or provider readiness dependency. |
+| V16 Install/reinstall/upgrade/Activate | Stage/validate before closure, promote the exact checked engine inode (no second copy), request scoped conflict consent, restore all roles and qualify health; preserve protected mode only with fresh approval. | Previously inactive installations start all services in Direct. No port 18766 or provider readiness dependency. |
 | V17 GUI open/focus/reconnect/quit, widgets, logs/copy | Read state or perform the explicit command only. Communication loss causes reconnect/unconfirmed presentation, not an automatic restart, check or close. | Same; anonymous released monitoring is the explicit exception. |
 | V18 Timeout, cancellation, crash/reboot during a transaction | Reject stale completions; resume from journaled phase with confirmed closure or fresh verification required. Desired settings and effective profile remain separate. | Resume release, not superseded protected work. A failed native check after release remains incomplete without reblocking Direct. |
 
@@ -1150,3 +1150,22 @@ Its sudo requirement is for packet observation only. Explicit user reproduction
 still follows the normal proxy-selection/manual-refresh workflows. See the
 [cause investigation](MIMO_IPRAFT_TLS_INVESTIGATION.md) for observed failures,
 restoration limits, source reasoning and sanitized evidence.
+
+## Installation engine promotion — 3.2 build 15
+
+`daemon.sh` hash-checks and executes the staged pinned engine before maintenance
+closes traffic. It then renames that exact file into Runtime and verifies the
+device/inode identity; a cross-filesystem copy fails and uses ordinary rollback.
+The final runtime hash and bounded version checks remain required in Direct and
+protected installation. No Gatekeeper setting, PF permission or timeout is relaxed.
+
+Build 14's real Brew install repeatedly failed after creating a second engine
+copy; instrumentation recorded status 124 at 2,139 ms. The identical diagnostic
+candidate with promotion passed the previously failing Brew installation. The
+macOS assessment/cold-file interaction is supported by the timing and system logs;
+the internal Apple assessment reason is not claimed as fully determined.
+`mimo_installation_engine_check_failed` records status, duration and version-match
+only, distinguishing a timeout from a missing/wrong dependency. See
+[3.2 release checks](MIMO_V3_2_RELEASE_CHECKS.md),
+[installer](../Sources/MimoDaemon/daemon.sh) and
+[promotion regression](../Tests/MimoInstallTests/engine_promotion_test.py).

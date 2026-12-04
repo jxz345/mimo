@@ -1,0 +1,114 @@
+{
+  "runs": [
+    {
+      "label": "01-reinstall14",
+      "arguments": [
+        "reinstall",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796362563.314284,
+      "passed": false,
+      "status": 1,
+      "finished_epoch": 1796362595.547873,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      }
+    },
+    {
+      "label": "03-install14",
+      "arguments": [
+        "install",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796363073.157454,
+      "passed": false,
+      "status": 1,
+      "finished_epoch": 1796363091.6500638,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      }
+    },
+    {
+      "label": "04-install14",
+      "arguments": [
+        "install",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796362822.415652,
+      "passed": false,
+      "status": 1,
+      "finished_epoch": 1796362840.553032,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      }
+    },
+    {
+      "label": "07-install14",
+      "arguments": [
+        "install",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796363110.347305,
+      "passed": false,
+      "status": 1,
+      "finished_epoch": 1796363127.3852968,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      }
+    },
+    {
+      "label": "08-installcandidate",
+      "arguments": [
+        "install",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796363543.610663,
+      "passed": false,
+      "status": 1,
+      "finished_epoch": 1796363562.115492,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      }
+    },
+    {
+      "label": "09-installcandidate",
+      "arguments": [
+        "install",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796363598.6495428,
+      "passed": true,
+      "status": 0,
+      "finished_epoch": 1796363635.306242,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      }
+    }
+  ],
+  "failure": {
+    "event": "mimo_installation_engine_check_failed",
+    "status": 124,
+    "duration_ms": 2139,
+    "versionMatches": false
+  },
+  "fix": "preserve the prevalidated engine inode; retain final hash/version checks",
+  "isolated_engine_checks_reproduced_installer_failure": false
+}

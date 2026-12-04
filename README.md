@@ -1,6 +1,6 @@
 # Mimo for macOS
 
-**Mimo 3.2 (build 14)** provides strict IPv4 or dual-stack proxy routing and exit-IP
+**Mimo 3.2 (build 15)** provides strict IPv4 or dual-stack proxy routing and exit-IP
 monitoring. The [current implementation record](Design/MIMO_3_0_IMPLEMENTATION.md)
 separates code, executed tests and remaining qualification. Each published build
 has a distinct build number, including updates with the same marketing version.
@@ -174,7 +174,7 @@ brew install --cask jxz345/tap/mimo
 open /Applications/Mimo.app
 ```
 
-To upgrade an existing installation to 3.1:
+To upgrade an existing installation to 3.2:
 
 ```sh
 brew update
@@ -195,7 +195,11 @@ engine previously stopped. Shared proxies, credentials, bypass blocks and allowl
 are retained. A previously deactivated installation resumes in Direct. Core owns
 machine state and health; GUI clients in different accounts share the results.
 
-The installer validates the sealed bundle and pinned engine before mutation. A
+The installer validates the sealed bundle and pinned engine before mutation. It
+promotes that exact checked engine into the runtime directory, preserving its file
+identity instead of making a fresh copy after blocking traffic. Hash/version checks
+still run at the final path; a failed check records its status and duration and
+rolls installation back. A
 conflicting Clash/mihomo service requires **Stop and Continue** consent. Approval
 stops the listed process and disables its identified startup job before proceeding;
 cancellation leaves it running. It never stops Tailscale. Noninteractive installation
@@ -386,7 +390,7 @@ Stop-receipt ordering regression was reproduced and fixed. See the
 | Country metadata | Display only; unknown country shows a globe. Country-only changes do not authorize traffic or add a verification cycle. |
 | Services and communication | Core-owned bounded health snapshots and uniform ages; typed deferral/retry outcomes, coalesced post-transition reconciliation and scope-matched PF evidence. Cross-account GUI reconnection does not run health repair. Online Direct cleanup uses an owned, joined transient worker; protected PF/profile/DNS preparation uses serialized background work with checked receipts. Status/event requests remain available, and replacement mutations join physical completion. No extra launchd job. |
 | Cleanup and coexistence | Full Stop/uninstall removes current and older owned firewall/DNS settings, restores saved IPv6 settings and checks native Tailnet DNS. Unrelated VPNs remain untouched. |
-| Installation restoration | Install/reinstall/upgrade/Activate restore all roles, verify health, ask before replacing conflicts, preserve settings and journal rollback. |
+| Installation restoration | Install/reinstall/upgrade/Activate restore all roles, verify health, ask before replacing conflicts, preserve settings and journal rollback. Promote the already-validated engine file without creating a new executable after closure; retain final hash/version checks. |
 | Diagnostics | Dashboard → Event Log offers a concise timeline plus Core log, Heartbeat log and GUI log tabs with full recent diagnostic records, Pause, native selection and Copy controls. Service logs are read through bounded local service requests, without administrator authentication or widening file permissions; unavailable sources retain their last records with an explicit status. IP checks also record numeric TLS/URL errors, bounded connection metrics and provider-correlated engine warning categories; raw engine messages, credentials and request URLs are discarded. An optional read-only SOCKS reply trace reports numeric incoming proxy replies without saving raw packets or capturing outgoing credentials. Privacy settings, Copy Diagnostics and persistent machine logs remain available. Runtime rotation at 5 MiB/UTC day, scheduled retention (7 days by default), and 64 MiB/128-file budgets per log directory; service output rotates without restarting services. |
 | Maintenance reference | Settings → Maintenance documents active/transition/released firewall rules and offers copyable inspection, release, reinstall and uninstall commands, including when core is disconnected. Commands do not execute from the reference page. |
 | Release identity | Distinct monotonically increasing build per publication; matching app, manifest, packages and checksums. Local rebuilds do not advance the published build. |
@@ -690,7 +694,8 @@ Rule and Global, plus separate 90-second Dashboard/all-six-Settings observations
 with zero lookup or gate command. The observed exit IPv4 remains allowed. Startup
 preparation and two source-audit gaps remain explicitly open in that report.
 
-Event Log includes `mimo_installation`, `mimo_pf_policy_installed`,
+Event Log includes `mimo_installation`, `mimo_installation_engine_check_failed`
+(numeric status, duration and version-match flag; no process output), `mimo_pf_policy_installed`,
 `mimo_runtime_command_failed` (program, PF operation flag, status, timeout and
 elapsed time only; no command contents),
 `mimo_ipv4_allowlist_migrated` (removed entry count only),

@@ -409,9 +409,18 @@ final class MimoSystemRuntime {
         let expected = try String(contentsOf: manifest, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
         let actual = SHA256.hash(data: try Data(contentsOf: MimoRuntime.engine)).map { String(format: "%02x", $0) }.joined()
         guard expected == actual else { throw MimoRuntimeError.unavailable("The staged mihomo checksum does not match. Repair installation.") }
+        let started = ContinuousClock.now
         let result = BoundedProcess.run(MimoRuntime.engine.path, ["-v"])
-        guard result.status == 0, result.text.contains("Mihomo Meta v\(MimoRuntime.version) ") else {
-            throw MimoRuntimeError.unavailable("Install the pinned mihomo \(MimoRuntime.version) dependency.")
+        let versionMatches = result.text.contains("Mihomo Meta v\(MimoRuntime.version) ")
+        guard result.status == 0, versionMatches else {
+            let elapsed = started.duration(to: .now).components
+            RuntimeLog.shared.error("mimo_installation_engine_check_failed", fields: [
+                "status": String(result.status), "versionMatches": String(versionMatches),
+                "duration_ms": String(elapsed.seconds * 1000 + elapsed.attoseconds / 1_000_000_000_000_000)
+            ])
+            throw MimoRuntimeError.unavailable(result.status == 124
+                ? "The installed mihomo version check timed out. Retry installation."
+                : "The installed mihomo version check failed (status \(result.status)). Repair installation.")
         }
     }
 

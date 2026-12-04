@@ -1,6 +1,6 @@
 # Mimo 3.2 release checks
 
-Release target: 3.2, build 14. Pre-release checks precede publication; the Brew lifecycle check then exercises the published artifacts.
+Release target: 3.2, build 15. Build 14 was withdrawn from the tap after its Brew installation check failed. Pre-release checks precede publication; the Brew lifecycle check then exercises the published artifacts.
 Delta's installed services/network configuration are read-only throughout this work.
 Runtime changes and synthetic failures run only on `mimo-vm` (`mimo-test-macos`).
 
@@ -34,12 +34,12 @@ Runtime changes and synthetic failures run only on `mimo-vm` (`mimo-test-macos`)
 | 4 | Installed SOCKS authentication rejection retains approved Rule/Global path | mimo-vm | Passed in Rule/Global × IPv4/dual-stack; rejected selection, stored credentials, revision and PF unchanged |
 | 5 | Installed HTTP 407 and upstream CONNECT refusal produce accurate errors | mimo-vm | Passed: HTTP 407 → authentication; SOCKS CONNECT reply 5 → tunnel rejection |
 | 6 | Refused, closed and stalled candidates remain bounded and preserve settings | mimo-vm | Passed closed/stalled/closed-port bounds; VM closed port times out rather than returning ECONNREFUSED, reported accurately |
-| 7 | Successful real-proxy selection commits only after preflight, then verifies | mimo-vm | Passed real-proxy admission in Direct and recovery from blocked; failed preflight after full Stop also leaves PF released; protected verification follows |
+| 7 | Successful real-proxy selection commits only after preflight, then verifies | mimo-vm | Passed real-proxy admission in Direct and recovery from blocked; failed preflight after RPC engine Stop/network release also leaves PF released; protected verification follows |
 | 8 | Post-preflight runtime failure settles blocked; retry succeeds from blocked; 35-second event/PF audit | mimo-vm | Passed: probe permission removed, 36+ seconds blocked without a loop, replacement admitted and approved |
 | 9 | Rapid Direct during stalled candidate, then protected recovery; no delayed switch | mimo-vm | Passed: stalled test cancelled, old selection retained, 36+ seconds stable Direct and restored Rule |
 | 10 | Native taller dashboard, small-screen fit, proxy error presentation and navigation event audit | mimo-vm | Qualified: user confirmed taller dashboard fits without scrolling on mimo-vm; automated native clicks unavailable (CUA noWindowsAvailable). Small-screen fitting reviewed in code; live resize/error-label clicks not requalified |
-| 11 | Release signatures, version/build, checksums and credential/artifact audit | Build artifacts | Passed: app signature, ZIP/package checksums, 3.2/build14 identity, no local profiles/settings/test helpers in archive |
-| 12 | Published Brew install/reinstall/uninstall/install, cleanup and restored original VM settings | mimo-vm | Pending publication |
+| 11 | Release signatures, version/build, checksums and credential/artifact audit | Build artifacts | Build 14 artifacts passed signature/privacy checks; build 15 artifact checks pending |
+| 12 | Published Brew install/reinstall/uninstall/install, cleanup and restored original VM settings | mimo-vm | Build 14 failed and was withdrawn; promotion candidate passes installation, build 15 lifecycle pending |
 
 RPC tests are not counted as UI clicks. Each failure/recovery audit correlates
 core, supervisor, GUI and physical PF state where applicable. Settled failures
@@ -79,3 +79,19 @@ and settled event audits. The working engine binary and profiles are unchanged.
 - UI confirmation is explicitly user-operated. RPC operations are not represented
   as native clicks. No claim is made for an automated small-screen resize or
   Settings error-label click campaign in this release.
+
+### Brew failure reproduced before installer change
+
+Four public-build Brew attempts failed the pinned-engine check and rolled back.
+A diagnostic-only candidate reproduced it and logged status 124 after 2,139 ms.
+The staged engine had passed before mutation; the copied final-path engine timed
+out after closure. Preserving the qualified file by rename let the next real Brew
+installation complete and verify all services. No timeout, firewall permission,
+certificate trust or Gatekeeper setting was changed. Build 14 remains available
+as a prerelease with failed qualification evidence; the tap reverted to build 13
+while build 15 is qualified.
+
+Isolated engine execution experiments did not reproduce the full installer
+failure and are not counted as fixes or release passes. The first such experiment
+had PF disabled after uninstall; the corrected enabled-PF experiment also passed.
+The before/after Brew runs, not those isolated experiments, qualify promotion.
