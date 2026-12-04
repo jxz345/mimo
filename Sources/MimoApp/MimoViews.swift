@@ -94,6 +94,7 @@ final class MimoSettingsNavigation: ObservableObject {
 
 struct DashboardView: View {
     @ObservedObject var monitor: PublicIPMonitor
+    var onContentHeightChange: (CGFloat) -> Void = { _ in }
     @ObservedObject private var navigation = MimoSettingsNavigation.shared
     @StateObject private var installer = DaemonInstallationModel()
     @State private var openedProfile: String?
@@ -125,19 +126,12 @@ struct DashboardView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                Picker("Main tab", selection: $navigation.tab) {
-                    ForEach(MimoMainTab.allCases) { Text($0.rawValue).tag($0) }
-                }.pickerStyle(.segmented).labelsHidden().frame(width: 240)
-                    .modifier(MimoNavigationActivation())
-                Button { Task { await monitor.refresh() } } label: { Label("Refresh now", systemImage: "arrow.clockwise") }
-                    .keyboardShortcut("r", modifiers: .command).disabled(!monitor.canRefresh).mimoGlassButton()
-                Spacer()
-                Picker("Routing mode", selection: Binding(get: { routing.configuration.mode }, set: monitor.setMode)) {
-                    ForEach(ProxyMode.allCases) { Text($0.title).tag($0).disabled($0.requiresVerification && routing.configuration.proxy == nil) }
-                }.pickerStyle(.segmented).labelsHidden().frame(width: 280).disabled(!monitor.canChangeModes || installer.isInstalling)
-                    .help("Direct: no proxy. Rule: apply the saved profile. Global: proxy all public internet traffic.")
-            }.padding(.horizontal, 18).padding(.vertical, 10).modifier(MimoBarBackground())
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { navigationControls; Spacer(); routingPicker }
+                VStack(alignment: .leading, spacing: 8) { navigationControls; routingPicker }
+            }.frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 18).padding(.vertical, 10).modifier(MimoBarBackground())
+                .dashboardHeight(.toolbar)
             Divider()
             // Keep both tabs alive so navigation never discards an unsaved settings draft.
             ZStack {
@@ -160,16 +154,16 @@ struct DashboardView: View {
             }
             .onChange(of: navigation.section) { _, _ in navigation.didApplySelection() }
             Divider()
-            HStack {
-                Button { MimoAppDelegate.showEventLog() } label: { Label("Event Log", systemImage: "list.bullet") }
-                Text(Self.versionLabel).font(.caption).foregroundStyle(.secondary)
-                    .textSelection(.enabled).padding(.leading, 12)
-                Spacer()
-                Text(monitor.installationInactive ? "Monitoring in this app. Safe to delete Mimo.app." : routing.networkReleased == true ? "Engine stays stopped until you start it." : "Shared across this Mac · Routing continues when this window closes.").font(.caption).foregroundStyle(.secondary)
-                Spacer()
-                Button { NSApp.terminate(nil) } label: { Label("Quit GUI", systemImage: "power") }
+            ViewThatFits(in: .horizontal) {
+                footerRow(includeMessage: true)
+                VStack(spacing: 6) { footerRow(includeMessage: false); footerMessage }
             }.buttonStyle(.borderless).padding(.horizontal, 18).padding(.vertical, 10).modifier(MimoBarBackground())
+                .dashboardHeight(.footer)
         }.tint(.gray).modifier(MimoAppearance())
+        .onPreferenceChange(DashboardHeightPreference.self) { heights in
+            guard heights.count == 3 else { return }
+            onContentHeightChange(ceil(heights.values.reduce(0, +)) + 2)
+        }
         .sheet(isPresented: Binding(get: { openedProfile != nil }, set: { if !$0 { openedProfile = nil } })) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack { Text("Runtime profile").font(.headline); Spacer(); Button("Close") { openedProfile = nil }.keyboardShortcut(.cancelAction) }
@@ -178,6 +172,40 @@ struct DashboardView: View {
                     Text(openedProfile ?? "").font(.system(.body, design: .monospaced)).textSelection(.enabled).privacySensitive().frame(maxWidth: .infinity, alignment: .leading)
                 }
             }.padding(20).frame(width: 720, height: 500).tint(.gray)
+        }
+    }
+
+    private var navigationControls: some View {
+        HStack(spacing: 12) {
+            Picker("Main tab", selection: $navigation.tab) {
+                ForEach(MimoMainTab.allCases) { Text($0.rawValue).tag($0) }
+            }.pickerStyle(.segmented).labelsHidden().frame(width: 240)
+                .modifier(MimoNavigationActivation())
+            Button { Task { await monitor.refresh() } } label: { Label("Refresh now", systemImage: "arrow.clockwise") }
+                .keyboardShortcut("r", modifiers: .command).disabled(!monitor.canRefresh).mimoGlassButton()
+        }
+    }
+
+    private var routingPicker: some View {
+        Picker("Routing mode", selection: Binding(get: { routing.configuration.mode }, set: monitor.setMode)) {
+            ForEach(ProxyMode.allCases) { Text($0.title).tag($0).disabled($0.requiresVerification && routing.configuration.proxy == nil) }
+        }.pickerStyle(.segmented).labelsHidden().frame(width: 280).disabled(!monitor.canChangeModes || installer.isInstalling)
+            .help("Direct: no proxy. Rule: apply the saved profile. Global: proxy all public internet traffic.")
+    }
+
+    private var footerMessage: some View {
+        Text(monitor.installationInactive ? "Monitoring in this app. Safe to delete Mimo.app." : routing.networkReleased == true ? "Engine stays stopped until you start it." : "Shared across this Mac · Routing continues when this window closes.")
+            .font(.caption).foregroundStyle(.secondary)
+    }
+
+    private func footerRow(includeMessage: Bool) -> some View {
+        HStack {
+            Button { MimoAppDelegate.showEventLog() } label: { Label("Event Log", systemImage: "list.bullet") }
+            Text(Self.versionLabel).font(.caption).foregroundStyle(.secondary)
+                .textSelection(.enabled).padding(.leading, 12)
+            Spacer()
+            if includeMessage { footerMessage; Spacer() }
+            Button { NSApp.terminate(nil) } label: { Label("Quit GUI", systemImage: "power") }
         }
     }
 
@@ -196,6 +224,7 @@ struct DashboardView: View {
                     // scroll viewport. The reserved status area sets a stable height.
                     .fixedSize(horizontal: false, vertical: wide)
                 }.padding(16)
+                    .dashboardHeight(.cards)
             }
         }
     }

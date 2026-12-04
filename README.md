@@ -1,6 +1,6 @@
 # Mimo for macOS
 
-**Mimo 3.2 (build 15)** provides strict IPv4 or dual-stack proxy routing and exit-IP
+**Mimo 3.3 (build 16)** provides strict IPv4 or dual-stack proxy routing and exit-IP
 monitoring. The [current implementation record](Design/MIMO_3_0_IMPLEMENTATION.md)
 separates code, executed tests and remaining qualification. Each published build
 has a distinct build number, including updates with the same marketing version.
@@ -13,6 +13,10 @@ saved credentials, without pausing IP providers. Inactive entries can still be
 saved without connecting. The dashboard opens taller so its normal content fits
 without scrolling on a sufficiently large display. See the
 [3.2 release checks](Design/MIMO_V3_2_RELEASE_CHECKS.md) for qualification.
+
+Version 3.3 fits the dashboard window to its content and the current screen
+instead of retaining the fixed build-15 height; see [Dashboard and Settings](#dashboard-and-settings)
+and the [3.3 release checks](Design/MIMO_V3_3_RELEASE_CHECKS.md).
 
 The test connects natively to the candidate, authenticates, requests a tunnel to
 `1.1.1.1:443`, then closes without sending TLS or HTTP payloads through that tunnel.
@@ -294,11 +298,21 @@ The dashboard implements the approved Delta mockup: family control and fixed-wid
 address rows with country flags on the left; compact equal-height service rows,
 Stop/Activate and uninstall command with an animated copy icon on the right.
 Both cards share the taller card’s content height and align along their bottom
-edges. The 1040×640 default window removes the unused area above the footer; the
-left column distributes its sections within the shared height. The right reserves a 160-point status area
+edges. The window measures the cards, toolbar and footer to remove unused space
+below the cards. It normally opens 1040 points wide, with the entire window capped
+at 90% of the current screen’s usable width and 85% of its usable height (excluding
+the Dock and menu bar). Small screens scroll; larger screens fit the content
+without growing to fill the display. Oversized saved windows are refitted on
+opening. Manual resizing is respected until the window is opened again, and
+display changes keep it within the available area. At narrow widths, toolbar and
+footer controls wrap rather than being clipped. Hidden Settings content does not
+control the window size. The left column distributes its sections within the
+shared height. The right reserves a 160-point status area
 so approved, checking and blocked messages do not move the 40-point service rows
 or the Stop/Activate controls. Smaller windows scroll the content while the
 toolbar and footer remain available.
+The adaptive sizing regression checks and screen-size measurements are recorded
+in the [native layout evidence](Tests/MimoAppTests/Evidence/adaptive-dashboard-2026-12-04/README.md).
 The IPv4 row shows the actual returned address, country and check time. The second
 row describes IPv6 traffic policy, not a measured IPv6 exit. Failed requests show
 a timestamped “Last known · check failed” result, or “No address received”. Shared-account scope is beside the routing footer.
@@ -370,7 +384,7 @@ Stop-receipt ordering regression was reproduced and fixed. See the
 
 | Feature | Behavior |
 | --- | --- |
-| Native app, menu bar, widgets | Dashboard/Settings aligned with the approved mock: fixed address rows with country flags and family verdict/time, aligned card bottoms, reserved status-message height, compact equal service rows, Stop/Activate and uninstall controls. Default 1040×800 window; the old standard 1040×640 frame migrates, custom sizes remain respected, and screen fitting preserves scrolling on smaller displays. Minimum 880×520 keeps routing controls visible. Status updates coalesce native menu work; unchanged health updates do not rewrite local fallback preferences. Settings drafts survive navigation; page navigation accepts window-activating clicks on macOS 15 and later. Direct/Allowed/blocked indicators, Event Log, widgets and macOS 26 Control Center entry. |
+| Native app, menu bar, widgets | Dashboard/Settings aligned with the approved mock: fixed address rows with country flags and family verdict/time, aligned card bottoms, reserved status-message height, compact equal service rows, Stop/Activate and uninstall controls. Adaptive window height fits the dashboard content; default width up to 1040 points, capped at 90% of usable screen width and 85% of height. Small screens scroll and narrow toolbar/footer controls wrap; oversized saved frames refit on opening. Manual resizing remains available. Status updates coalesce native menu work; unchanged health updates do not rewrite local fallback preferences. Settings drafts survive navigation; page navigation accepts window-activating clicks on macOS 15 and later. Direct/Allowed/blocked indicators, Event Log, widgets and macOS 26 Control Center entry. |
 | Shared state and ownership | Core serializes shared settings, credentials, routing, quotas, service actions and revisions across accounts. GUI clients only request actions and display results. |
 | Rapid user operations | Within a contiguous run of pending mode-only requests, the newest replaces older pending modes. Already-admitted work finishes and physically joins; other edits form ordering barriers. Superseded/cancelled callers receive normal outcomes. Mode buttons accept up to 32 pending mode intents without enabling unrelated editors; core rebases only mode. Per-GUI issued sequences prevent reordered RPC delivery from reviving an older intent; authenticated streams are capped at 128 for the core lifetime, with explicit restart recovery. Per-instance state sequences and connection fences prevent stale GUI rollback. Refresh uses one active lookup and one pending demand; ticket/generation/lookup ownership prevents stale replay and permanent Checking. Structured results distinguish checked/allowed, checked/blocked, superseded, cancelled, provider failure, deferred and internal failure. |
 | Core-owned infrastructure | Three named background items (supervisor, heartbeat, mihomo); no Perl launch jobs. Supervisor owns settings, monitoring, GUI API and engine/PF/DNS repair; existing heartbeat job only recovers supervisor. Independent progress checks, serialized/backed-off recovery and explicit heartbeat status. No extra core job. |

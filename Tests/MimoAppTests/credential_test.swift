@@ -13,6 +13,10 @@ enum CredentialAppTests {
         defer { defaults.removePersistentDomain(forName: MimoAppGroup.identifier) }
         let output = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        if CommandLine.arguments.contains("--adaptive-dashboard-only") {
+            try await AdaptiveDashboardTests.run(output: output)
+            return
+        }
         if CommandLine.arguments.contains("--navigation-only") {
             try await MimoNavigationTests.run(output: output)
             return

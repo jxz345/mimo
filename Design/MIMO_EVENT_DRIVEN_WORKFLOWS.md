@@ -358,6 +358,14 @@ actual native/protected requests and responses, request counts and recovery chec
 still apply. Every real rejection retains strict timing and cancellation proof.
 
 The compact dashboard reserves status-message height and changes only layout.
+The adaptive window measures only the dashboard cards, toolbar and footer;
+opening it or changing displays fits those measurements within the current work
+area. Hidden Settings forms never contribute to the height. Ordinary status
+updates retain the reserved area, and user resizing remains available. These
+GUI layout callbacks perform no monitor refresh, configuration write, service
+operation or gate transition in either Direct or protected modes. The native
+eight-case regression test is
+[`adaptive_dashboard_tests.swift`](../Tests/MimoAppTests/adaptive_dashboard_tests.swift).
 Its 26 November installed Direct/all-six-Settings navigation audit produced no
 verification/control work while health checks continued. The same core's
 protected-mode audits remain separate; see the

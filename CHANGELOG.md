@@ -1,5 +1,11 @@
 # Mimo changelog
 
+## 3.3 (build 16) — 2026-12-04
+
+- Fit the dashboard height to its content instead of restoring an oversized fixed window. Cap the entire window at 90% of usable screen width and 85% of height; small screens scroll and narrow toolbar/footer controls wrap.
+- Refit when opening or changing displays. Respect manual resizing until reopening, and keep normal status changes and Settings navigation stable without initiating network checks.
+- Qualify eight native layout cases locally and in mimo-vm. Proxy admission, engine, routing, firewall and installer behavior remain unchanged from build 15.
+
 ## 3.2 (build 15) — 2026-12-04
 
 - Test candidate HTTP/SOCKS5 proxy connections and authentication in core before committing a switch or active edit. Return accurate authentication, connection and protocol errors; preserve the current proxy and provider eligibility on rejection.

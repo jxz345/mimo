@@ -1,0 +1,16 @@
+{
+  "scope": "GUI fixture only; installed services were not exercised",
+  "events": {
+    "daemon_client_connected": 1,
+    "widget_reload_requested": 4,
+    "dashboard_presented": 3,
+    "dashboard_front_requested": 3,
+    "mimo_navigation_requested": 73,
+    "mimo_navigation_transaction": 48,
+    "mimo_navigation_applied": 48,
+    "mimo_navigation_window_updated": 1,
+    "dashboard_closed": 3
+  },
+  "unexpected_network_events": [],
+  "injected_service_requests": 0
+}

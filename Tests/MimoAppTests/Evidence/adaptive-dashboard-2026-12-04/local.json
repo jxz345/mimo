@@ -1,0 +1,66 @@
+[
+  {
+    "case" : "large-content-fit",
+    "height" : 681,
+    "idealHeight" : 681,
+    "screenHeight" : 1400,
+    "screenWidth" : 2560,
+    "width" : 1040
+  },
+  {
+    "case" : "small-scroll",
+    "height" : 563,
+    "idealHeight" : 681,
+    "screenHeight" : 700,
+    "screenWidth" : 1366,
+    "width" : 1040
+  },
+  {
+    "case" : "medium-fit",
+    "height" : 681,
+    "idealHeight" : 681,
+    "screenHeight" : 840,
+    "screenWidth" : 1440,
+    "width" : 1040
+  },
+  {
+    "case" : "narrow-wrapped-controls",
+    "height" : 435,
+    "idealHeight" : 1245,
+    "screenHeight" : 550,
+    "screenWidth" : 800,
+    "width" : 720
+  },
+  {
+    "case" : "display-change-restores-fit",
+    "height" : 681,
+    "idealHeight" : 681,
+    "screenHeight" : 1400,
+    "screenWidth" : 2560,
+    "width" : 1040
+  },
+  {
+    "case" : "status-settings-health-stable-no-rpc",
+    "height" : 681,
+    "idealHeight" : 681,
+    "screenHeight" : 1400,
+    "screenWidth" : 2560,
+    "width" : 1040
+  },
+  {
+    "case" : "saved-oversized-window",
+    "height" : 681,
+    "idealHeight" : 681,
+    "screenHeight" : 1400,
+    "screenWidth" : 2560,
+    "width" : 1040
+  },
+  {
+    "case" : "manual-resize-and-reopen",
+    "height" : 681,
+    "idealHeight" : 681,
+    "screenHeight" : 1400,
+    "screenWidth" : 2560,
+    "width" : 1040
+  }
+]

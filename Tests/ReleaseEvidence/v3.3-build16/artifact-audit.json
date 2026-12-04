@@ -1,0 +1,19 @@
+{
+  "version": "3.3",
+  "build": "16",
+  "manifest_and_checksums_match": true,
+  "signature_verified": true,
+  "no_local_configuration_or_test_helpers_in_archive": true,
+  "engine_unchanged_from_build15": true,
+  "binary_hashes": {
+    "Mimo.app/Contents/MacOS/mimo-gui": "7e9f6c877c8fada317747eeaa8f0f23ad288f1cd48ac37333365c9179af5a38a",
+    "Mimo.app/Contents/MacOS/mimo-core": "a47929b9948ed7892a43fa6d234438be16152dd172b51c02cc20d86b9eb06c0e",
+    "Mimo.app/Contents/Resources/mihomo-v3.bin": "6925603de8a31decb3919c607a97cee2845afc5ea70aa4c2797620e775f143ca",
+    "Mimo.app/Contents/Resources/mimo-core": "ce27db517eabf65ae34fbd0193f4b05724dd72c1fe998e11994043cd15867629",
+    "Mimo.app/Contents/Helpers/MimoLegacyLoginCleanup.app/Contents/MacOS/mimo-gui": "4b3b8d569173b5dec73e7cf384fc17e18de9cd59823fa06d7af3b5dc7e1eca96"
+  },
+  "assets": {
+    "Mimo-3.3.pkg": "ccb5d46f66665a1f4354359ae34bb19c1e1a2bafb72e500bff306ff3b75c0bcb",
+    "Mimo-3.3.zip": "655e451528ab0b23d8ea3d19141f3421de9f7ca6ed384ea5ac25cb812ef0067d"
+  }
+}

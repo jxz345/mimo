@@ -136,15 +136,23 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
 
     private(set) var window: NSWindow?
     private(set) var isOpen = false
+    private(set) var idealContentHeight: CGFloat = 0
     private var screenObserver: NSObjectProtocol?
+    private var preferredWidth: CGFloat = 1040
+    private var manuallySized = false
+    private var fittingWindow = false
+    private let frameAutosaveName: String
+    private let visibleFrameOverride: () -> NSRect?
 
-    override init() {
+    init(frameAutosaveName: String = "MimoDashboard", visibleFrame: @escaping () -> NSRect? = { nil }) {
+        self.frameAutosaveName = frameAutosaveName
+        self.visibleFrameOverride = visibleFrame
         super.init()
         screenObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                if MimoAppDelegate.monitor.isSessionActive, let window = self?.window { keepWindowOnScreen(window) }
+                if MimoAppDelegate.monitor.isSessionActive { self?.fitDashboard() }
             }
         }
     }
@@ -156,7 +164,8 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
         isOpen = true
         MimoAppDelegate.updateActivationPolicy()
         if window.isMiniaturized { window.deminiaturize(nil) }
-        keepWindowOnScreen(window)
+        manuallySized = false
+        fitDashboard()
         window.makeKeyAndOrderFront(nil)
         window.orderFrontRegardless()
         NSApp.activate()
@@ -182,17 +191,64 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
         MimoSettingsNavigation.shared.didUpdateWindow()
     }
 
+    func windowDidChangeScreen(_ notification: Notification) {
+        fitDashboard()
+    }
+
+    func windowWillStartLiveResize(_ notification: Notification) {
+        manuallySized = true
+    }
+
+    func windowDidEndLiveResize(_ notification: Notification) {
+        guard let window else { return }
+        preferredWidth = window.contentRect(forFrameRect: window.frame).width
+        fitDashboard()
+    }
+
+    private func contentHeightChanged(_ height: CGFloat) {
+        guard abs(height - idealContentHeight) > 0.5 else { return }
+        idealContentHeight = height
+        // SwiftUI reports layout during its update. Resize on the next turn,
+        // and only from dashboard measurements, never the hidden Settings form.
+        DispatchQueue.main.async { [weak self] in self?.fitDashboard() }
+    }
+
+    /// The visible work area excludes the Dock and menu bar. An explicit area
+    /// also lets the native layout tests exercise small and secondary displays.
+    func fitDashboard(visibleFrame: NSRect? = nil) {
+        guard let window, !fittingWindow, !window.inLiveResize,
+              !window.styleMask.contains(.fullScreen),
+              let visible = visibleFrame ?? visibleFrameOverride() ?? window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame else { return }
+        fittingWindow = true
+        defer { fittingWindow = false }
+        let content = window.contentRect(forFrameRect: window.frame)
+        let titlebar = window.frame.height - content.height
+        let maximum = DashboardWindowSizing.maximumContentSize(visible: visible.size, titlebar: titlebar)
+        window.contentMinSize = NSSize(width: min(880, maximum.width), height: min(520, maximum.height))
+        let size = DashboardWindowSizing.contentSize(visible: visible.size, titlebar: titlebar,
+            preferredWidth: preferredWidth, idealHeight: idealContentHeight > 0 ? idealContentHeight : 680,
+            manualSize: manuallySized ? content.size : nil)
+        let frameSize = window.frameRect(forContentRect: NSRect(origin: .zero, size: size)).size
+        // Preserve the top edge when content fits itself; keep all edges in the
+        // work area when a display is removed or its resolution changes.
+        let origin = NSPoint(x: min(max(window.frame.minX, visible.minX), visible.maxX - frameSize.width),
+                             y: min(max(window.frame.maxY - frameSize.height, visible.minY), visible.maxY - frameSize.height))
+        let fitted = NSRect(origin: origin, size: frameSize)
+        if fitted != window.frame { window.setFrame(fitted, display: true) }
+    }
+
     private func makeWindow(monitor: PublicIPMonitor) -> NSWindow {
         // Content scrolls when needed, while the footer remains available.
         let hostingController = fixedSizeHostingController(
-            DashboardView(monitor: monitor)
-                .frame(minWidth: 880, minHeight: 520)
+            DashboardView(monitor: monitor, onContentHeightChange: { [weak self] height in
+                self?.contentHeightChanged(height)
+            })
         )
         // The explicit window minimum below owns sizing. Hidden Settings and
         // the narrow card layout must not inflate the current window height.
         hostingController.sizingOptions = []
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 1040, height: 800),
+            contentRect: NSRect(x: 0, y: 0, width: 1040, height: 680),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
@@ -200,31 +256,22 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
         window.identifier = NSUserInterfaceItemIdentifier("mimo-dashboard")
         window.title = "Mimo"
         window.contentViewController = hostingController
-        window.setContentSize(NSSize(width: 1040, height: 800))
-        // Keep all mode controls visible. Narrower sizes clip the shared
-        // toolbar, including the recovery controls, before content can scroll.
-        window.contentMinSize = NSSize(width: 880, height: 520)
+        self.window = window
         window.isReleasedWhenClosed = false
         window.level = .normal
         window.hidesOnDeactivate = false
         window.collectionBehavior = [.managed, .primary, .participatesInCycle, .fullScreenPrimary, .moveToActiveSpace]
         window.tabbingMode = .disallowed
         window.delegate = self
-        let restored = window.setFrameUsingName("MimoDashboard")
-        window.setFrameAutosaveName("MimoDashboard")
+        let restored = window.setFrameUsingName(frameAutosaveName)
+        window.setFrameAutosaveName(frameAutosaveName)
         if restored {
-            // Migrate the old default once. Preserve deliberate custom sizing;
-            // fit the larger dashboard to the actual screen below.
-            let contentSize = window.contentRect(forFrameRect: window.frame).size
-            if abs(contentSize.width - 1040) < 1 && abs(contentSize.height - 640) < 1 {
-                let extraHeight: CGFloat = 160
-                var frame = window.frame
-                frame.origin.y -= extraHeight
-                frame.size.height += extraHeight
-                window.setFrame(frame, display: false)
-            }
+            // Keep a useful saved width and position, but recompute height from
+            // content rather than restoring an oversized legacy 800-point frame.
+            preferredWidth = min(1040, max(880, window.contentRect(forFrameRect: window.frame).width))
             keepWindowOnScreen(window)
         } else { placeOnActiveScreen(window) }
+        fitDashboard()
         return window
     }
 }
