@@ -32,6 +32,7 @@ final class MimoCoordinator {
     private var configurationBarrier: (network: UInt64, transition: UInt64)?
     private let controllerID = UUID()
     private var commandSequence: UInt64 = 0
+    private let engineDiagnostics = MimoEngineDiagnostics()
 
     init(configuration: MimoConfiguration, allowlist: AllowedIPList, revision: Int,
          transport: Transport? = nil, lookup: Lookup? = nil) {
@@ -43,6 +44,7 @@ final class MimoCoordinator {
 
     func start() async {
         guard heartbeat == nil else { return }
+        if lookupOverride == nil { engineDiagnostics.start() }
         heartbeat = Task { [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
@@ -54,6 +56,7 @@ final class MimoCoordinator {
     }
 
     func stop() {
+        engineDiagnostics.stop()
         directObservation = nil
         lastExitObservation = nil
         heartbeat?.cancel()
@@ -276,9 +279,15 @@ final class MimoCoordinator {
                               "path": mode.requiresVerification ? "private_proxy_probe" : "native_direct",
                               "phase": state.phase.rawValue]
                 fields["lookup"] = lookup.lookupID?.uuidString; fields["attempt"] = check?.id.uuidString
+                fields["mode"] = mode.rawValue; fields["revision"] = String(revision)
+                fields["networkGeneration"] = String(generation)
+                fields["proxyID"] = configuration.activeProxyID?.uuidString
+                let diagnosticFields = fields
+                let capture = mode.requiresVerification && lookupOverride == nil ? engineDiagnostics.begin(fields) : nil
                 RuntimeLog.shared.info("mimo_probe_http_started", fields: fields)
                 var outcome = "failed"
                 defer {
+                    if let capture { engineDiagnostics.end(capture) }
                     fields["outcome"] = outcome
                     fields["duration_ms"] = String(Int((ProcessInfo.processInfo.systemUptime - started) * 1000))
                     RuntimeLog.shared.info("mimo_probe_http_finished", fields: fields)
@@ -286,7 +295,9 @@ final class MimoCoordinator {
                 let value: MimoSnapshot
                 if let lookupOverride { value = try await lookupOverride(request, mode.requiresVerification) }
                 else {
-                    let session = try makeSession(protected: mode.requiresVerification, family: family)
+                    let session = try makeSession(protected: mode.requiresVerification, family: family) { event, detail in
+                        RuntimeLog.shared.info(event, fields: diagnosticFields.merging(detail) { _, new in new })
+                    }
                     defer { session.invalidateAndCancel() }
                     value = try await PublicIPLookupClient(session: session).lookup(configuration: request)
                 }
@@ -390,12 +401,13 @@ final class MimoCoordinator {
         return result
     }
 
-    private func makeSession(protected: Bool, family: MimoAddressFamily? = nil) throws -> URLSession {
+    private func makeSession(protected: Bool, family: MimoAddressFamily? = nil,
+                             diagnostics: (@Sendable (String, [String: String]) -> Void)? = nil) throws -> URLSession {
         if protected {
             let password = try String(contentsOf: MimoRuntime.directory.appendingPathComponent("probe.secret"), encoding: .utf8)
-            return try MimoLookupSession.make(probePassword: password, family: family)
+            return try MimoLookupSession.make(probePassword: password, family: family, diagnostics: diagnostics)
         }
-        return try MimoLookupSession.make()
+        return try MimoLookupSession.make(diagnostics: diagnostics)
     }
 
     @discardableResult

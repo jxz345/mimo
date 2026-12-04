@@ -1,0 +1,308 @@
+{
+  "version": "3.1",
+  "build": "13",
+  "scope": "Diagnostics only; Delta runtime unchanged",
+  "targeted_checks_completed": 7,
+  "targeted_checks_planned": 8,
+  "portable_tests": {
+    "passed": 248,
+    "failed": 0
+  },
+  "privacy_and_IPinfo_tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "stream_fixture": {
+    "passed": true,
+    "retained": 8,
+    "dropped": 32,
+    "oversized_and_unrelated_discarded": true,
+    "missing_controller_isolated": true
+  },
+  "VM_fixtures": {
+    "passed": 3,
+    "total": 3,
+    "engine_sha256": "6925603de8a31decb3919c607a97cee2845afc5ea70aa4c2797620e775f143ca",
+    "cases": [
+      {
+        "events": [
+          {
+            "coverage": "best_effort",
+            "event": "mimo_probe_engine_stream",
+            "state": "connected"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "correlation": "provider_window",
+            "event": "mimo_probe_engine_warning",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "reason": "proxy_authentication"
+          },
+          {
+            "cipher": "none",
+            "connect_completed": "false",
+            "connect_started": "false",
+            "event": "mimo_probe_transport_metrics",
+            "protocol": "none",
+            "proxy": "false",
+            "reused": "false",
+            "tls_completed": "false",
+            "tls_started": "false",
+            "tls_version": "none",
+            "transaction": "0",
+            "transactions": "1"
+          },
+          {
+            "code": "-1200",
+            "domain": "NSURLErrorDomain",
+            "event": "mimo_probe_transport_error",
+            "stream_code": "-9816",
+            "stream_domain": "3",
+            "underlying1_code": "-1200",
+            "underlying1_domain": "kCFErrorDomainCFNetwork",
+            "underlying1_ssl_code": "-9816",
+            "underlying1_stream_code": "-9816",
+            "underlying1_stream_domain": "3"
+          },
+          {
+            "coverage": "best_effort_provider_window",
+            "dropped": "12",
+            "event": "mimo_probe_engine_summary",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "warnings": "8"
+          },
+          {
+            "errno": "0",
+            "event": "mimo_probe_engine_stream",
+            "state": "stopped"
+          }
+        ],
+        "outcome": "failed",
+        "case": "socks-auth-rejected",
+        "passed": true,
+        "fixture_stages": [
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected",
+          "socks_auth_rejected"
+        ]
+      },
+      {
+        "events": [
+          {
+            "coverage": "best_effort",
+            "event": "mimo_probe_engine_stream",
+            "state": "connected"
+          },
+          {
+            "cipher": "none",
+            "connect_completed": "false",
+            "connect_started": "false",
+            "event": "mimo_probe_transport_metrics",
+            "protocol": "none",
+            "proxy": "false",
+            "reused": "false",
+            "tls_completed": "false",
+            "tls_started": "false",
+            "tls_version": "none",
+            "transaction": "0",
+            "transactions": "1"
+          },
+          {
+            "code": "-1200",
+            "domain": "NSURLErrorDomain",
+            "event": "mimo_probe_transport_error",
+            "stream_code": "-9816",
+            "stream_domain": "3",
+            "underlying1_code": "-1200",
+            "underlying1_domain": "kCFErrorDomainCFNetwork",
+            "underlying1_ssl_code": "-9816",
+            "underlying1_stream_code": "-9816",
+            "underlying1_stream_domain": "3"
+          },
+          {
+            "coverage": "best_effort_provider_window",
+            "dropped": "0",
+            "event": "mimo_probe_engine_summary",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "warnings": "0"
+          },
+          {
+            "errno": "0",
+            "event": "mimo_probe_engine_stream",
+            "state": "stopped"
+          }
+        ],
+        "outcome": "failed",
+        "limitation": "SOCKS CONNECT rejection is not emitted by the unchanged engine",
+        "case": "socks-connect-reply",
+        "passed": true,
+        "fixture_stages": [
+          "socks_connect",
+          "socks_connect"
+        ]
+      },
+      {
+        "events": [
+          {
+            "coverage": "best_effort",
+            "event": "mimo_probe_engine_stream",
+            "state": "connected"
+          },
+          {
+            "cipher": "none",
+            "connect_completed": "false",
+            "connect_started": "false",
+            "event": "mimo_probe_transport_metrics",
+            "protocol": "none",
+            "proxy": "false",
+            "reused": "false",
+            "tls_completed": "false",
+            "tls_started": "false",
+            "tls_version": "none",
+            "transaction": "0",
+            "transactions": "1"
+          },
+          {
+            "code": "-1200",
+            "domain": "NSURLErrorDomain",
+            "event": "mimo_probe_transport_error",
+            "stream_code": "-9816",
+            "stream_domain": "3",
+            "underlying1_code": "-1200",
+            "underlying1_domain": "kCFErrorDomainCFNetwork",
+            "underlying1_ssl_code": "-9816",
+            "underlying1_stream_code": "-9816",
+            "underlying1_stream_domain": "3"
+          },
+          {
+            "coverage": "best_effort_provider_window",
+            "dropped": "0",
+            "event": "mimo_probe_engine_summary",
+            "lookup": "fixture",
+            "provider": "ipWhois",
+            "warnings": "0"
+          },
+          {
+            "errno": "0",
+            "event": "mimo_probe_engine_stream",
+            "state": "stopped"
+          }
+        ],
+        "outcome": "failed",
+        "case": "tls-closed",
+        "passed": true,
+        "fixture_stages": [
+          "socks_connect",
+          "client_hello_then_close",
+          "socks_connect",
+          "client_hello_then_close"
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "passed": true,
+    "installed_build": "13",
+    "mode": "rule",
+    "family": "ipv4",
+    "proxy_restored": true,
+    "settings_restored": true,
+    "credentials_unchanged": true,
+    "direct_metrics": 2,
+    "protected_metrics": 2,
+    "tls_versions": [
+      "772"
+    ],
+    "settled_seconds": 37.4,
+    "settled_samples": 16,
+    "unexpected_settled_events": 0,
+    "new_diagnostics": {
+      "mimo_probe_transport_metrics": 4,
+      "mimo_probe_transport_error": 0,
+      "mimo_probe_engine_warning": 0,
+      "mimo_probe_engine_summary": 2
+    }
+  },
+  "artifacts": {
+    "version": "3.1",
+    "build": "13",
+    "sha256": {
+      "Mimo-3.1.pkg": "819ec2a12a5ab2d550e32a6a80123200c1cf9052fee540dcf7b81b5978b8f6a3",
+      "Mimo-3.1.zip": "bb99e7afe78e39cd8dc73ac33d36affa91dd0a2e3a2456687d448fc2c0802126"
+    }
+  },
+  "first_fixture_oracle": {
+    "failed": true,
+    "reason": "Expected warning for SOCKS CONNECT reply 5; unchanged engine ignores REP",
+    "result_retained_as_limitation": true
+  },
+  "published_brew_reinstall": "pending"
+}

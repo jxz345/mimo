@@ -369,7 +369,7 @@ Stop-receipt ordering regression was reproduced and fixed. See the
 | Services and communication | Core-owned bounded health snapshots and uniform ages; typed deferral/retry outcomes, coalesced post-transition reconciliation and scope-matched PF evidence. Cross-account GUI reconnection does not run health repair. Online Direct cleanup uses an owned, joined transient worker; protected PF/profile/DNS preparation uses serialized background work with checked receipts. Status/event requests remain available, and replacement mutations join physical completion. No extra launchd job. |
 | Cleanup and coexistence | Full Stop/uninstall removes current and older owned firewall/DNS settings, restores saved IPv6 settings and checks native Tailnet DNS. Unrelated VPNs remain untouched. |
 | Installation restoration | Install/reinstall/upgrade/Activate restore all roles, verify health, ask before replacing conflicts, preserve settings and journal rollback. |
-| Diagnostics | Dashboard → Event Log offers a concise timeline plus Core log, Heartbeat log and GUI log tabs with full recent diagnostic records, Pause, native selection and Copy controls. Service logs are read through bounded local service requests, without administrator authentication or widening file permissions; unavailable sources retain their last records with an explicit status. Privacy settings, Copy Diagnostics and persistent machine logs remain available. Runtime rotation at 5 MiB/UTC day, scheduled retention (7 days by default), and 64 MiB/128-file budgets per log directory; service output rotates without restarting services. |
+| Diagnostics | Dashboard → Event Log offers a concise timeline plus Core log, Heartbeat log and GUI log tabs with full recent diagnostic records, Pause, native selection and Copy controls. Service logs are read through bounded local service requests, without administrator authentication or widening file permissions; unavailable sources retain their last records with an explicit status. IP checks also record numeric TLS/URL errors, bounded connection metrics and provider-correlated engine warning categories; raw engine messages, credentials and request URLs are discarded. Privacy settings, Copy Diagnostics and persistent machine logs remain available. Runtime rotation at 5 MiB/UTC day, scheduled retention (7 days by default), and 64 MiB/128-file budgets per log directory; service output rotates without restarting services. |
 | Maintenance reference | Settings → Maintenance documents active/transition/released firewall rules and offers copyable inspection, release, reinstall and uninstall commands, including when core is disconnected. Commands do not execute from the reference page. |
 | Release identity | Distinct monotonically increasing build per publication; matching app, manifest, packages and checksums. Local rebuilds do not advance the published build. |
 | Legacy migration | Old names/settings/secrets are migration and cleanup inputs only; old provider runtime code is removed. |
@@ -708,6 +708,7 @@ structured result plus legacy outcome, including `blocked` and `superseded`),
 `mimo_native_policy_readback`, `mimo_native_policy_committed`,
 `mimo_native_policy_superseded`, `mimo_native_policy_deferred`,
 `mimo_native_policy_failed` (owner/stage/epochs/digests and timing; no addresses),
+`mimo_native_policy_rejected` (specific readback/shape check and owned-snapshot digests),
 `mimo_direct_worker_started`, `mimo_direct_worker_finished`,
 `mimo_direct_worker_result_invalid` and Direct child lifecycle/failure events
 (operation ID, parent identity and fixed failure/status fields; no child output or credentials),
@@ -739,6 +740,23 @@ up to 500 recent records with timestamps, levels, event names and diagnostic
 fields. Logs refresh every two seconds while this window is open; **Pause**
 freezes the displayed records and exports. **Copy All** copies the selected tab;
 **Copy Diagnostics** includes all three processes and their source status.
+
+For intermittent exit-IP TLS failures, Core log records `mimo_probe_transport_error`
+(allowlisted NSError domains, codes and numeric CFStream/SSL causes) and
+`mimo_probe_transport_metrics` (up to four transactions: CONNECT/TLS completion,
+protocol, negotiated TLS/cipher, HTTP status and TLS duration). Request records
+carry lookup/attempt, proxy UUID, mode, revision and network generation, without
+proxy endpoints, names, passwords, tokens, headers or URLs.
+`mimo_probe_engine_stream` reports the read-only controller subscription;
+`mimo_probe_engine_warning` classifies at most eight relevant warnings per request;
+`mimo_probe_engine_summary` reports counts and dropped warnings. Correlation is by
+provider and request window, **not proof of the same socket**. An empty warning
+window does not prove that the proxy connected: the pinned engine does not report
+every nonzero SOCKS CONNECT reply. Failed-handshake metrics can also omit start
+timestamps; numeric underlying errors remain the primary TLS evidence. A failed or disconnected log
+subscription never delays verification or changes access. Engine/profile logging
+remains silent; all added records use the existing rotated, capped runtime logs.
+See [TLS investigation and build-13 validation](Design/MIMO_IPRAFT_TLS_INVESTIGATION.md).
 These are privacy-filtered diagnostic records, not unrestricted access to root's
 stdout/stderr files. **GUI Log Files** opens only the current user's local logs.
 If a service is unavailable, its tab clearly labels the retained records; opening

@@ -373,6 +373,7 @@ private enum JSONHTTPClient {
         } catch let error as LookupError {
             throw error
         } catch {
+            (session.delegate as? LookupFailureObserver)?.recordLookupFailure(error)
             // Underlying URL/session errors may contain request details. Never emit a token.
             throw LookupError.transport(bearerToken == nil ? error.localizedDescription : "IPinfo HTTPS request failed.")
         }

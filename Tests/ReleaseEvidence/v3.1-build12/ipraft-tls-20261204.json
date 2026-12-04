@@ -1,0 +1,2383 @@
+{
+  "recorded_date": "2026-12-04",
+  "purpose": "Locate Delta TLS failure and reproduce on mimo-vm with existing IPRaft proxy; no production changes",
+  "release": {
+    "version": "3.1",
+    "build": "12",
+    "both_core_sha256": "49e2f183814021f35d7fcbfccc44386bbbdd26cced49fbb86b6fbf231ab6495f",
+    "both_macOS": "27.2.1 (26B131)"
+  },
+  "proxy_descriptor_comparison": {
+    "server_matches": true,
+    "port_matches": true,
+    "type_matches": true,
+    "username_matches": true,
+    "password_compared": false
+  },
+  "delta_timeline": [
+    {
+      "timestamp": "2026-12-04T01:33:43.705Z",
+      "event": "mimo_probe_http_started",
+      "level": "info",
+      "fields": {
+        "path": "native_direct",
+        "provider": "ipWhois",
+        "family": "native",
+        "lookup": "09C87892-382A-4988-A023-8E668286283A"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:43.760Z",
+      "event": "mimo_probe_http_finished",
+      "level": "info",
+      "fields": {
+        "outcome": "succeeded",
+        "family": "native",
+        "provider": "ipWhois",
+        "lookup": "09C87892-382A-4988-A023-8E668286283A",
+        "path": "native_direct",
+        "duration_ms": "55"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:43.768Z",
+      "event": "lookup_succeeded",
+      "level": "info",
+      "fields": {
+        "lookup": "09C87892-382A-4988-A023-8E668286283A",
+        "provider": "ipWhois"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:47.742Z",
+      "event": "mimo_routing_configuration_committed",
+      "level": "info",
+      "fields": {
+        "command": "configureRouting",
+        "mode": "rule",
+        "revision": "26"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:48.673Z",
+      "event": "mimo_gate_closed",
+      "level": "info",
+      "fields": {
+        "reason": "Configuration changed. Verification is required."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:49.686Z",
+      "event": "mimo_gate_closed",
+      "level": "info",
+      "fields": {
+        "reason": "prepare"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:50.487Z",
+      "event": "mimo_probe_http_started",
+      "level": "info",
+      "fields": {
+        "family": "ipv4",
+        "attempt": "FE177021-29C5-4C19-8007-FC2D1492B71A",
+        "lookup": "3035CEF5-AEB4-4372-B526-96226CDFD6D6",
+        "provider": "ipWhois",
+        "path": "private_proxy_probe"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:50.784Z",
+      "event": "mimo_probe_http_finished",
+      "level": "info",
+      "fields": {
+        "outcome": "failed",
+        "attempt": "FE177021-29C5-4C19-8007-FC2D1492B71A",
+        "family": "ipv4",
+        "provider": "ipWhois",
+        "lookup": "3035CEF5-AEB4-4372-B526-96226CDFD6D6",
+        "path": "private_proxy_probe",
+        "duration_ms": "297"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:50.789Z",
+      "event": "mimo_gate_closed",
+      "level": "info",
+      "fields": {
+        "reason": "The IPv4 exit-IP check failed. Internet remains blocked. Retry the check or use Direct."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:50.800Z",
+      "event": "lookup_failed",
+      "level": "error",
+      "fields": {
+        "provider": "ipWhois",
+        "message": "A TLS error caused the secure connection to fail.",
+        "category": "transport",
+        "lookup": "3035CEF5-AEB4-4372-B526-96226CDFD6D6"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:50.803Z",
+      "event": "provider_failure_paused",
+      "level": "info",
+      "fields": {
+        "reason": "transport",
+        "seconds": "599",
+        "provider": "ipWhois",
+        "lookup": "3035CEF5-AEB4-4372-B526-96226CDFD6D6",
+        "resumeAt": "2026-12-04T01:43:50Z",
+        "explicitRetry": "true"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:51.276Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:51.276Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:51.823Z",
+      "event": "mimo_gate_closed",
+      "level": "info",
+      "fields": {
+        "reason": "prepare"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:52.173Z",
+      "event": "mimo_probe_http_started",
+      "level": "info",
+      "fields": {
+        "family": "ipv4",
+        "attempt": "A2DCD756-E232-4ABB-95DA-A5E8995A7BA7",
+        "lookup": "D48C903E-EEBC-4490-B6B7-83ACEF485CFD",
+        "provider": "ipapiIs",
+        "path": "private_proxy_probe"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:52.505Z",
+      "event": "mimo_probe_http_finished",
+      "level": "info",
+      "fields": {
+        "outcome": "failed",
+        "attempt": "A2DCD756-E232-4ABB-95DA-A5E8995A7BA7",
+        "family": "ipv4",
+        "provider": "ipapiIs",
+        "lookup": "D48C903E-EEBC-4490-B6B7-83ACEF485CFD",
+        "path": "private_proxy_probe",
+        "duration_ms": "331"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:52.512Z",
+      "event": "mimo_gate_closed",
+      "level": "info",
+      "fields": {
+        "reason": "The IPv4 exit-IP check failed. Internet remains blocked. Retry the check or use Direct."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:52.525Z",
+      "event": "lookup_failed",
+      "level": "error",
+      "fields": {
+        "provider": "ipapiIs",
+        "message": "A TLS error caused the secure connection to fail.",
+        "category": "transport",
+        "lookup": "D48C903E-EEBC-4490-B6B7-83ACEF485CFD"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:52.527Z",
+      "event": "provider_failure_paused",
+      "level": "info",
+      "fields": {
+        "reason": "transport",
+        "seconds": "599",
+        "provider": "ipapiIs",
+        "lookup": "D48C903E-EEBC-4490-B6B7-83ACEF485CFD",
+        "resumeAt": "2026-12-04T01:43:52Z",
+        "explicitRetry": "true"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:53.434Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:53.435Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:54.555Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:54.556Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:55.604Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:55.605Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:56.761Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:56.762Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:57.942Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:57.943Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:59.167Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:33:59.168Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:00.339Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:00.340Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:01.471Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:01.472Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:02.634Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:02.635Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:03.668Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:03.668Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:04.885Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:04.886Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:06.017Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:06.017Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:07.081Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:07.082Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:08.230Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:08.230Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:09.445Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:09.446Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:10.563Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:10.564Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:11.486Z",
+      "event": "mimo_gate_closed",
+      "level": "info",
+      "fields": {
+        "reason": "Shared proxy configuration is changing."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:11.492Z",
+      "event": "mimo_routing_configuration_committed",
+      "level": "info",
+      "fields": {
+        "mode": "rule",
+        "command": "selectProxy",
+        "revision": "27"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:12.029Z",
+      "event": "mimo_native_policy_failed",
+      "level": "info",
+      "fields": {
+        "stage": "preparation",
+        "reason": "policy_or_readback_failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:12.029Z",
+      "event": "mimo_blocked_native_transport_failed",
+      "level": "error",
+      "fields": {
+        "reason": "Another user changed the shared settings. Review the latest values and try again."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:12.529Z",
+      "event": "mimo_gate_closed",
+      "level": "info",
+      "fields": {
+        "reason": "prepare"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:13.275Z",
+      "event": "mimo_probe_http_started",
+      "level": "info",
+      "fields": {
+        "family": "ipv4",
+        "attempt": "782C01A6-A9A9-406B-A188-6F02A4BF0D5A",
+        "lookup": "69889BAF-6D8F-4F2F-B271-990F5884AD2C",
+        "provider": "ipapiIs",
+        "path": "private_proxy_probe"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:15.110Z",
+      "event": "mimo_probe_http_finished",
+      "level": "info",
+      "fields": {
+        "outcome": "succeeded",
+        "attempt": "782C01A6-A9A9-406B-A188-6F02A4BF0D5A",
+        "family": "ipv4",
+        "provider": "ipapiIs",
+        "lookup": "69889BAF-6D8F-4F2F-B271-990F5884AD2C",
+        "path": "private_proxy_probe",
+        "duration_ms": "1834"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:15.361Z",
+      "event": "mimo_traffic_opened",
+      "level": "info",
+      "fields": {
+        "mode": "rule",
+        "attempt": "782C01A6-A9A9-406B-A188-6F02A4BF0D5A",
+        "family": "ipv4"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:15.377Z",
+      "event": "lookup_succeeded",
+      "level": "info",
+      "fields": {
+        "provider": "ipapiIs",
+        "lookup": "69889BAF-6D8F-4F2F-B271-990F5884AD2C"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:18.483Z",
+      "event": "mimo_probe_http_started",
+      "level": "info",
+      "fields": {
+        "family": "ipv4",
+        "path": "private_proxy_probe",
+        "provider": "ipapiIs",
+        "lookup": "E6ABE141-7009-484B-8CF6-1EB87A145D55",
+        "attempt": "9CA90A56-F9F7-47D8-989E-D70919D1B011"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:19.565Z",
+      "event": "mimo_probe_http_finished",
+      "level": "info",
+      "fields": {
+        "outcome": "succeeded",
+        "attempt": "9CA90A56-F9F7-47D8-989E-D70919D1B011",
+        "family": "ipv4",
+        "provider": "ipapiIs",
+        "lookup": "E6ABE141-7009-484B-8CF6-1EB87A145D55",
+        "path": "private_proxy_probe",
+        "duration_ms": "1080"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T01:34:19.810Z",
+      "event": "lookup_succeeded",
+      "level": "info",
+      "fields": {
+        "lookup": "E6ABE141-7009-484B-8CF6-1EB87A145D55",
+        "provider": "ipapiIs"
+      }
+    }
+  ],
+  "counts": {
+    "planned_cases": 6,
+    "completed_cases": 6,
+    "TLS_reproductions": 0,
+    "recorded_case_lookup_failures": 0
+  },
+  "cases": [
+    {
+      "case": "01-rule-ipwhois",
+      "completed": true,
+      "TLS_reproduced": false,
+      "lookup_failures": 0,
+      "lookup_successes": 1,
+      "settled_seconds": 35,
+      "state_samples": 16,
+      "terminal_phase": "active",
+      "mode": "rule",
+      "proxy_configuration_preserved": true,
+      "settings_preserved": true,
+      "settled_unexpected_events": [],
+      "timeline": [
+        {
+          "timestamp": "2026-12-04T01:47:24.275Z",
+          "event": "lookup_started",
+          "fields": {
+            "provider": "ipWhois",
+            "lookup": "08E56E7A-D6D0-4863-BFCE-D0CAAF6E8D67"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:47:24.456Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "attempt": "30755AF0-7F4F-40A4-AEAC-A6B3543AE207",
+            "provider": "ipWhois",
+            "lookup": "08E56E7A-D6D0-4863-BFCE-D0CAAF6E8D67",
+            "family": "ipv4",
+            "path": "private_proxy_probe"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:47:26.542Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "outcome": "succeeded",
+            "path": "private_proxy_probe",
+            "attempt": "30755AF0-7F4F-40A4-AEAC-A6B3543AE207",
+            "provider": "ipWhois",
+            "family": "ipv4",
+            "duration_ms": "2085",
+            "lookup": "08E56E7A-D6D0-4863-BFCE-D0CAAF6E8D67"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:47:26.635Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "provider": "ipWhois",
+            "lookup": "08E56E7A-D6D0-4863-BFCE-D0CAAF6E8D67"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:47:26.636Z",
+          "event": "manual_refresh_finished",
+          "fields": {
+            "reason": "lookup_succeeded",
+            "outcome": "succeeded",
+            "result": "checkedAllowed",
+            "lookup": "08E56E7A-D6D0-4863-BFCE-D0CAAF6E8D67"
+          }
+        }
+      ]
+    },
+    {
+      "case": "02-rule-ipapiis",
+      "completed": true,
+      "TLS_reproduced": false,
+      "lookup_failures": 0,
+      "lookup_successes": 1,
+      "settled_seconds": 35,
+      "state_samples": 16,
+      "terminal_phase": "active",
+      "mode": "rule",
+      "proxy_configuration_preserved": true,
+      "settings_preserved": true,
+      "settled_unexpected_events": [],
+      "timeline": [
+        {
+          "timestamp": "2026-12-04T01:48:03.524Z",
+          "event": "lookup_started",
+          "fields": {
+            "provider": "ipapiIs",
+            "lookup": "9E003053-5763-4A7C-AB92-3ACBF16775C1"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:03.658Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "path": "private_proxy_probe",
+            "attempt": "D9CE35C4-9896-4144-A4B5-6AE58B135EFC",
+            "family": "ipv4",
+            "lookup": "9E003053-5763-4A7C-AB92-3ACBF16775C1",
+            "provider": "ipapiIs"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:06.594Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "attempt": "D9CE35C4-9896-4144-A4B5-6AE58B135EFC",
+            "family": "ipv4",
+            "provider": "ipapiIs",
+            "path": "private_proxy_probe",
+            "outcome": "succeeded",
+            "lookup": "9E003053-5763-4A7C-AB92-3ACBF16775C1",
+            "duration_ms": "2936"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:06.752Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "provider": "ipapiIs",
+            "lookup": "9E003053-5763-4A7C-AB92-3ACBF16775C1"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:06.754Z",
+          "event": "manual_refresh_finished",
+          "fields": {
+            "reason": "lookup_succeeded",
+            "outcome": "succeeded",
+            "result": "checkedAllowed",
+            "lookup": "9E003053-5763-4A7C-AB92-3ACBF16775C1"
+          }
+        }
+      ]
+    },
+    {
+      "case": "03-direct-to-rule",
+      "completed": true,
+      "TLS_reproduced": false,
+      "lookup_failures": 0,
+      "lookup_successes": 2,
+      "settled_seconds": 35,
+      "state_samples": 16,
+      "terminal_phase": "active",
+      "mode": "rule",
+      "proxy_configuration_preserved": true,
+      "settings_preserved": true,
+      "settled_unexpected_events": [],
+      "timeline": [
+        {
+          "timestamp": "2026-12-04T01:48:46.280Z",
+          "event": "lookup_started",
+          "fields": {
+            "provider": "ipinfoLite",
+            "lookup": "1F83AC5E-DD03-46D9-8879-6E8CD00C9B9C"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:46.318Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "provider": "ipinfoLite",
+            "lookup": "1F83AC5E-DD03-46D9-8879-6E8CD00C9B9C",
+            "family": "native",
+            "path": "native_direct"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:47.582Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "outcome": "succeeded",
+            "path": "native_direct",
+            "provider": "ipinfoLite",
+            "family": "native",
+            "duration_ms": "1263",
+            "lookup": "1F83AC5E-DD03-46D9-8879-6E8CD00C9B9C"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:47.702Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "lookup": "1F83AC5E-DD03-46D9-8879-6E8CD00C9B9C",
+            "provider": "ipinfoLite"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:52.324Z",
+          "event": "mimo_gate_closed",
+          "fields": {
+            "reason": "Configuration changed. Verification is required."
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:52.398Z",
+          "event": "lookup_started",
+          "fields": {
+            "provider": "ipapiCo",
+            "lookup": "F853F82B-030B-4A8F-A3EB-A2DEBCC30C24"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:53.308Z",
+          "event": "mimo_gate_closed",
+          "fields": {
+            "reason": "prepare"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:54.261Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "family": "ipv4",
+            "path": "private_proxy_probe",
+            "attempt": "E2165C97-820A-4E95-935E-14F0291F0172",
+            "provider": "ipapiCo",
+            "lookup": "F853F82B-030B-4A8F-A3EB-A2DEBCC30C24"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:59.549Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "outcome": "succeeded",
+            "provider": "ipapiCo",
+            "attempt": "E2165C97-820A-4E95-935E-14F0291F0172",
+            "lookup": "F853F82B-030B-4A8F-A3EB-A2DEBCC30C24",
+            "family": "ipv4",
+            "path": "private_proxy_probe",
+            "duration_ms": "5287"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:48:59.955Z",
+          "event": "mimo_traffic_opened",
+          "fields": {
+            "mode": "rule",
+            "attempt": "E2165C97-820A-4E95-935E-14F0291F0172",
+            "family": "ipv4"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:00.094Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "lookup": "F853F82B-030B-4A8F-A3EB-A2DEBCC30C24",
+            "provider": "ipapiCo"
+          }
+        }
+      ]
+    },
+    {
+      "case": "04-post-transition",
+      "completed": true,
+      "TLS_reproduced": false,
+      "lookup_failures": 0,
+      "lookup_successes": 2,
+      "settled_seconds": 35,
+      "state_samples": 17,
+      "terminal_phase": "active",
+      "mode": "rule",
+      "proxy_configuration_preserved": true,
+      "settings_preserved": true,
+      "settled_unexpected_events": [],
+      "timeline": [
+        {
+          "timestamp": "2026-12-04T01:49:37.281Z",
+          "event": "lookup_started",
+          "fields": {
+            "lookup": "EB1B7702-EC23-4628-A6CC-5F0655A598A7",
+            "provider": "ipWhois"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:37.505Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "family": "ipv4",
+            "path": "private_proxy_probe",
+            "attempt": "2BF498CC-7E1F-4FC1-B4AF-AB81367ACBEA",
+            "provider": "ipWhois",
+            "lookup": "EB1B7702-EC23-4628-A6CC-5F0655A598A7"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:39.308Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "outcome": "succeeded",
+            "provider": "ipWhois",
+            "attempt": "2BF498CC-7E1F-4FC1-B4AF-AB81367ACBEA",
+            "lookup": "EB1B7702-EC23-4628-A6CC-5F0655A598A7",
+            "family": "ipv4",
+            "path": "private_proxy_probe",
+            "duration_ms": "1802"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:39.541Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "provider": "ipWhois",
+            "lookup": "EB1B7702-EC23-4628-A6CC-5F0655A598A7"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:39.543Z",
+          "event": "manual_refresh_finished",
+          "fields": {
+            "reason": "lookup_succeeded",
+            "outcome": "succeeded",
+            "result": "checkedAllowed",
+            "lookup": "EB1B7702-EC23-4628-A6CC-5F0655A598A7"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:41.308Z",
+          "event": "lookup_started",
+          "fields": {
+            "provider": "ipapiIs",
+            "lookup": "CE39CE0B-E242-427B-947C-BF95F8CFFA23"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:41.530Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "attempt": "F2CEAE36-FB58-4857-B777-7D77A3B00BCC",
+            "family": "ipv4",
+            "provider": "ipapiIs",
+            "path": "private_proxy_probe",
+            "lookup": "CE39CE0B-E242-427B-947C-BF95F8CFFA23"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:43.694Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "lookup": "CE39CE0B-E242-427B-947C-BF95F8CFFA23",
+            "path": "private_proxy_probe",
+            "attempt": "F2CEAE36-FB58-4857-B777-7D77A3B00BCC",
+            "provider": "ipapiIs",
+            "outcome": "succeeded",
+            "duration_ms": "2163",
+            "family": "ipv4"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:43.927Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "provider": "ipapiIs",
+            "lookup": "CE39CE0B-E242-427B-947C-BF95F8CFFA23"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:49:43.930Z",
+          "event": "manual_refresh_finished",
+          "fields": {
+            "reason": "lookup_succeeded",
+            "outcome": "succeeded",
+            "result": "checkedAllowed",
+            "lookup": "CE39CE0B-E242-427B-947C-BF95F8CFFA23"
+          }
+        }
+      ]
+    },
+    {
+      "case": "05-transition-ipwhois",
+      "completed": true,
+      "TLS_reproduced": false,
+      "lookup_failures": 0,
+      "lookup_successes": 1,
+      "exact_initial_check_provider": "ipWhois",
+      "private_probe_during_checking_confirmed": true,
+      "settled_seconds": 35,
+      "state_samples": 16,
+      "terminal_phase": "active",
+      "mode": "rule",
+      "proxy_configuration_preserved": true,
+      "provider_pool_temporarily_restricted": true,
+      "settled_unexpected_events": [],
+      "timeline": [
+        {
+          "timestamp": "2026-12-04T01:52:22.282Z",
+          "event": "mimo_gate_closed",
+          "fields": {
+            "reason": "Configuration changed. Verification is required."
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:52:22.358Z",
+          "event": "lookup_started",
+          "fields": {
+            "provider": "ipWhois",
+            "lookup": "1BD7A755-2DC3-4908-8F57-AB5153745FF5",
+            "trigger": "settings_changed"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:52:23.952Z",
+          "event": "mimo_gate_closed",
+          "fields": {
+            "reason": "prepare"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:52:25.436Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "attempt": "16F8135F-F13D-46E8-B55A-94F6F542ACF8",
+            "path": "private_proxy_probe",
+            "provider": "ipWhois",
+            "phase": "checking",
+            "lookup": "1BD7A755-2DC3-4908-8F57-AB5153745FF5",
+            "family": "ipv4"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:52:29.063Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "duration_ms": "3627",
+            "lookup": "1BD7A755-2DC3-4908-8F57-AB5153745FF5",
+            "path": "private_proxy_probe",
+            "outcome": "succeeded",
+            "phase": "checking",
+            "family": "ipv4",
+            "provider": "ipWhois",
+            "attempt": "16F8135F-F13D-46E8-B55A-94F6F542ACF8"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:52:29.829Z",
+          "event": "mimo_traffic_opened",
+          "fields": {
+            "attempt": "16F8135F-F13D-46E8-B55A-94F6F542ACF8",
+            "family": "ipv4",
+            "mode": "rule"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:52:29.938Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "provider": "ipWhois",
+            "lookup": "1BD7A755-2DC3-4908-8F57-AB5153745FF5"
+          }
+        }
+      ]
+    },
+    {
+      "case": "06-transition-ipapiis",
+      "completed": true,
+      "TLS_reproduced": false,
+      "lookup_failures": 0,
+      "lookup_successes": 1,
+      "exact_initial_check_provider": "ipapiIs",
+      "private_probe_during_checking_confirmed": true,
+      "settled_seconds": 35,
+      "state_samples": 16,
+      "terminal_phase": "active",
+      "mode": "rule",
+      "proxy_configuration_preserved": true,
+      "provider_pool_temporarily_restricted": true,
+      "settled_unexpected_events": [],
+      "timeline": [
+        {
+          "timestamp": "2026-12-04T01:53:19.823Z",
+          "event": "mimo_gate_closed",
+          "fields": {
+            "reason": "Configuration changed. Verification is required."
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:53:19.909Z",
+          "event": "lookup_started",
+          "fields": {
+            "trigger": "settings_changed",
+            "lookup": "DB06E666-1C06-420F-9F6C-074C557E3FC9",
+            "provider": "ipapiIs"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:53:21.836Z",
+          "event": "mimo_gate_closed",
+          "fields": {
+            "reason": "prepare"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:53:23.028Z",
+          "event": "mimo_probe_http_started",
+          "fields": {
+            "attempt": "0432F0FA-B852-4855-A679-A1DE5FAF0AA8",
+            "phase": "checking",
+            "lookup": "DB06E666-1C06-420F-9F6C-074C557E3FC9",
+            "provider": "ipapiIs",
+            "family": "ipv4",
+            "path": "private_proxy_probe"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:53:27.248Z",
+          "event": "mimo_probe_http_finished",
+          "fields": {
+            "family": "ipv4",
+            "path": "private_proxy_probe",
+            "outcome": "succeeded",
+            "phase": "checking",
+            "lookup": "DB06E666-1C06-420F-9F6C-074C557E3FC9",
+            "provider": "ipapiIs",
+            "attempt": "0432F0FA-B852-4855-A679-A1DE5FAF0AA8",
+            "duration_ms": "4218"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:53:27.951Z",
+          "event": "mimo_traffic_opened",
+          "fields": {
+            "mode": "rule",
+            "attempt": "0432F0FA-B852-4855-A679-A1DE5FAF0AA8",
+            "family": "ipv4"
+          }
+        },
+        {
+          "timestamp": "2026-12-04T01:53:28.026Z",
+          "event": "lookup_succeeded",
+          "fields": {
+            "provider": "ipapiIs",
+            "lookup": "DB06E666-1C06-420F-9F6C-074C557E3FC9"
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Delta logs confirm the TLS failure but preserve only a localized transport message, not the underlying TLS alert or error chain.",
+    "Historical Delta proxy-catalog events omit the selected proxy ID; user identifies IPRaft as the failing proxy.",
+    "Later Delta success follows a proxy selection change.",
+    "RPC-based VM tests; no native UI click claim.",
+    "Different host/guest network paths and the historical failing proxy session are not proved equivalent.",
+    "Password equality was not established; no credentials were exported."
+  ],
+  "source_hashes": {
+    "guest.py": "832d6142710b76cd8f40ace1e0c90a60e140aa8e3347a91b69cc0817c9edc87a",
+    "transition.py": "aad820695b96bb90819abc49873d93efdabbcc96f2b45c29bcd9e58c4ef7575c",
+    "read.swift": "8fe36978e3a889bdb6afaea3b54cee449ea1ab0c84a19f4287f5c1950cf9f3dd"
+  },
+  "restoration": {
+    "samples": 18,
+    "observed_seconds": 39.09279012680054,
+    "settings_restored": true,
+    "proxy_and_routing_restored": true,
+    "mode": "rule",
+    "phase": "active",
+    "core_sha256": "49e2f183814021f35d7fcbfccc44386bbbdd26cced49fbb86b6fbf231ab6495f",
+    "all_final_status_samples_ready": true,
+    "cleanup": {
+      "owned_helpers_removed": true,
+      "owned_files_removed": 39,
+      "verified_archive_before_cleanup": true,
+      "VM_preserved": true
+    }
+  },
+  "private_raw_archive": {
+    "path": ".build/ipraft-tls-20261204/vm-private.tar.gz",
+    "sha256": "cc801156e8bf07ee1d423d3ec3c90bd352b5ed4a7630e0bc5fce83ede508c386"
+  },
+  "vm_only_followup": {
+    "date": "2026-12-04",
+    "vm": "mimo-vm",
+    "tart_vm": "mimo-test-macos",
+    "version": "3.1",
+    "build": "12",
+    "delta_runtime_actions": "none",
+    "app_configuration_changes": "none",
+    "planned_initial_cases": 6,
+    "added_corrections_to_unqualified_cases": 2,
+    "completed_cases": 8,
+    "qualified_passing_cases": 6,
+    "unqualified_original_comparisons": 2,
+    "successful_exit_ip_https_checks": 36,
+    "pre_tls_comparison_connection_failures": 2,
+    "reported_TLS_failure_reproduced": false,
+    "route_comparison": {
+      "proxy_endpoint": {
+        "exit": 0,
+        "interface": "utun239"
+      },
+      "default_route": {
+        "exit": 0,
+        "interface": "en0"
+      }
+    },
+    "session_factory_sha256": "344b162f33e4f19dff38746baf4deec26c4de3cf3a7425946927bfe36f1f67d2",
+    "cases": [
+      {
+        "case": "F1-installed-repetition",
+        "planned_requests": 10,
+        "attempts": [
+          {
+            "round": 1,
+            "provider": "ipWhois",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 1,
+            "provider": "ipapiIs",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 2,
+            "provider": "ipWhois",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 2,
+            "provider": "ipapiIs",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 3,
+            "provider": "ipWhois",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 3,
+            "provider": "ipapiIs",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 4,
+            "provider": "ipWhois",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 4,
+            "provider": "ipapiIs",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 5,
+            "provider": "ipWhois",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          },
+          {
+            "round": 5,
+            "provider": "ipapiIs",
+            "successes": 1,
+            "failures": 0,
+            "skipped": false
+          }
+        ],
+        "TLS_reproduced": false,
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "timeline": [
+          {
+            "timestamp": "2026-12-04T02:34:06.233Z",
+            "event": "lookup_started",
+            "fields": {
+              "provider": "ipWhois",
+              "lookup": "DA040FBE-A967-474E-BF9D-E95ABF84FD73"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:06.638Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "path": "private_proxy_probe",
+              "family": "ipv4",
+              "phase": "active",
+              "lookup": "DA040FBE-A967-474E-BF9D-E95ABF84FD73",
+              "provider": "ipWhois",
+              "attempt": "F248B7FB-D87E-4101-90BA-B97E519D29B1"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:08.891Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "path": "private_proxy_probe",
+              "family": "ipv4",
+              "outcome": "succeeded",
+              "phase": "active",
+              "lookup": "DA040FBE-A967-474E-BF9D-E95ABF84FD73",
+              "provider": "ipWhois",
+              "attempt": "F248B7FB-D87E-4101-90BA-B97E519D29B1",
+              "duration_ms": "2252"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:09.193Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "lookup": "DA040FBE-A967-474E-BF9D-E95ABF84FD73",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:11.617Z",
+            "event": "lookup_started",
+            "fields": {
+              "lookup": "487F4631-B7B8-4FDB-BA34-0236CDFA4A82",
+              "provider": "ipapiIs"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:11.839Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "phase": "active",
+              "lookup": "487F4631-B7B8-4FDB-BA34-0236CDFA4A82",
+              "path": "private_proxy_probe",
+              "attempt": "A52CD276-DB30-4AC1-8CC5-1354E4A369B7",
+              "provider": "ipapiIs",
+              "family": "ipv4"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:13.431Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "phase": "active",
+              "lookup": "487F4631-B7B8-4FDB-BA34-0236CDFA4A82",
+              "path": "private_proxy_probe",
+              "attempt": "A52CD276-DB30-4AC1-8CC5-1354E4A369B7",
+              "provider": "ipapiIs",
+              "outcome": "succeeded",
+              "duration_ms": "1591",
+              "family": "ipv4"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:13.741Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "lookup": "487F4631-B7B8-4FDB-BA34-0236CDFA4A82",
+              "provider": "ipapiIs"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:16.464Z",
+            "event": "lookup_started",
+            "fields": {
+              "lookup": "4B0DBA2E-1134-4FF0-8CD2-0998E59BF9D3",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:16.816Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "attempt": "7EFBB7B3-BACC-4A19-8AA3-3887533E14C0",
+              "phase": "active",
+              "lookup": "4B0DBA2E-1134-4FF0-8CD2-0998E59BF9D3",
+              "path": "private_proxy_probe",
+              "family": "ipv4",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:18.362Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "phase": "active",
+              "outcome": "succeeded",
+              "path": "private_proxy_probe",
+              "attempt": "7EFBB7B3-BACC-4A19-8AA3-3887533E14C0",
+              "provider": "ipWhois",
+              "family": "ipv4",
+              "duration_ms": "1546",
+              "lookup": "4B0DBA2E-1134-4FF0-8CD2-0998E59BF9D3"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:18.813Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "provider": "ipWhois",
+              "lookup": "4B0DBA2E-1134-4FF0-8CD2-0998E59BF9D3"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:21.350Z",
+            "event": "lookup_started",
+            "fields": {
+              "provider": "ipapiIs",
+              "lookup": "6837C099-F109-43F8-9853-8E6818A1199F"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:21.669Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "path": "private_proxy_probe",
+              "provider": "ipapiIs",
+              "phase": "active",
+              "attempt": "88C84EBB-8113-4747-AEA8-6BD4AF166435",
+              "family": "ipv4",
+              "lookup": "6837C099-F109-43F8-9853-8E6818A1199F"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:24.292Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "attempt": "88C84EBB-8113-4747-AEA8-6BD4AF166435",
+              "provider": "ipapiIs",
+              "lookup": "6837C099-F109-43F8-9853-8E6818A1199F",
+              "outcome": "succeeded",
+              "duration_ms": "2623",
+              "phase": "active",
+              "path": "private_proxy_probe",
+              "family": "ipv4"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:24.713Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "provider": "ipapiIs",
+              "lookup": "6837C099-F109-43F8-9853-8E6818A1199F"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:27.635Z",
+            "event": "lookup_started",
+            "fields": {
+              "provider": "ipWhois",
+              "lookup": "ECC93BCC-211F-4B91-82EB-178B745851F6"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:28.049Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "path": "private_proxy_probe",
+              "attempt": "2AFDDE3B-2435-4940-8FE4-6DE3DAA92B72",
+              "family": "ipv4",
+              "phase": "active",
+              "lookup": "ECC93BCC-211F-4B91-82EB-178B745851F6",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:30.175Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "outcome": "succeeded",
+              "attempt": "2AFDDE3B-2435-4940-8FE4-6DE3DAA92B72",
+              "phase": "active",
+              "duration_ms": "2126",
+              "lookup": "ECC93BCC-211F-4B91-82EB-178B745851F6",
+              "provider": "ipWhois",
+              "family": "ipv4",
+              "path": "private_proxy_probe"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:30.624Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "lookup": "ECC93BCC-211F-4B91-82EB-178B745851F6",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:33.117Z",
+            "event": "lookup_started",
+            "fields": {
+              "lookup": "70C14E52-9415-4A0B-8A23-CE5A726CC001",
+              "provider": "ipapiIs"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:33.242Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "path": "private_proxy_probe",
+              "family": "ipv4",
+              "phase": "active",
+              "lookup": "70C14E52-9415-4A0B-8A23-CE5A726CC001",
+              "provider": "ipapiIs",
+              "attempt": "F95E895E-2AB4-4DA5-B1E7-7883AA5B6EDE"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:35.467Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "attempt": "F95E895E-2AB4-4DA5-B1E7-7883AA5B6EDE",
+              "provider": "ipapiIs",
+              "lookup": "70C14E52-9415-4A0B-8A23-CE5A726CC001",
+              "outcome": "succeeded",
+              "duration_ms": "2225",
+              "phase": "active",
+              "path": "private_proxy_probe",
+              "family": "ipv4"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:35.912Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "provider": "ipapiIs",
+              "lookup": "70C14E52-9415-4A0B-8A23-CE5A726CC001"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:38.545Z",
+            "event": "lookup_started",
+            "fields": {
+              "provider": "ipWhois",
+              "lookup": "E3733858-F5F3-4DF8-BCB9-CACDF98D1697"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:38.749Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "lookup": "E3733858-F5F3-4DF8-BCB9-CACDF98D1697",
+              "phase": "active",
+              "path": "private_proxy_probe",
+              "attempt": "9E045CBD-99A3-40CA-A6F5-2270EE62EFF3",
+              "provider": "ipWhois",
+              "family": "ipv4"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:40.647Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "duration_ms": "1897",
+              "path": "private_proxy_probe",
+              "outcome": "succeeded",
+              "attempt": "9E045CBD-99A3-40CA-A6F5-2270EE62EFF3",
+              "lookup": "E3733858-F5F3-4DF8-BCB9-CACDF98D1697",
+              "family": "ipv4",
+              "phase": "active",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:40.996Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "lookup": "E3733858-F5F3-4DF8-BCB9-CACDF98D1697",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:43.949Z",
+            "event": "lookup_started",
+            "fields": {
+              "provider": "ipapiIs",
+              "lookup": "3E2D83D5-56D1-40AC-9FDB-9561D78CACC1"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:44.286Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "phase": "active",
+              "path": "private_proxy_probe",
+              "attempt": "050E3EEA-EC05-4195-9686-41108B974427",
+              "provider": "ipapiIs",
+              "family": "ipv4",
+              "lookup": "3E2D83D5-56D1-40AC-9FDB-9561D78CACC1"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:46.937Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "path": "private_proxy_probe",
+              "family": "ipv4",
+              "outcome": "succeeded",
+              "phase": "active",
+              "lookup": "3E2D83D5-56D1-40AC-9FDB-9561D78CACC1",
+              "provider": "ipapiIs",
+              "attempt": "050E3EEA-EC05-4195-9686-41108B974427",
+              "duration_ms": "2650"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:47.185Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "provider": "ipapiIs",
+              "lookup": "3E2D83D5-56D1-40AC-9FDB-9561D78CACC1"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:50.016Z",
+            "event": "lookup_started",
+            "fields": {
+              "lookup": "7E6A94EA-FC32-411C-8E28-8988E8A0267E",
+              "provider": "ipWhois"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:50.385Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "provider": "ipWhois",
+              "path": "private_proxy_probe",
+              "phase": "active",
+              "attempt": "44F38473-311A-4EAE-9128-FDF6E9A7CC80",
+              "family": "ipv4",
+              "lookup": "7E6A94EA-FC32-411C-8E28-8988E8A0267E"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:52.453Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "lookup": "7E6A94EA-FC32-411C-8E28-8988E8A0267E",
+              "phase": "active",
+              "path": "private_proxy_probe",
+              "attempt": "44F38473-311A-4EAE-9128-FDF6E9A7CC80",
+              "provider": "ipWhois",
+              "outcome": "succeeded",
+              "duration_ms": "2067",
+              "family": "ipv4"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:52.819Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "provider": "ipWhois",
+              "lookup": "7E6A94EA-FC32-411C-8E28-8988E8A0267E"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:55.425Z",
+            "event": "lookup_started",
+            "fields": {
+              "lookup": "41CF3A41-3CC6-4AB2-9AA6-BFBF3830E148",
+              "provider": "ipapiIs"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:55.704Z",
+            "event": "mimo_probe_http_started",
+            "fields": {
+              "attempt": "5F4A4F70-607B-41F4-82E0-8544D1FD7E98",
+              "phase": "active",
+              "lookup": "41CF3A41-3CC6-4AB2-9AA6-BFBF3830E148",
+              "provider": "ipapiIs",
+              "family": "ipv4",
+              "path": "private_proxy_probe"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:57.233Z",
+            "event": "mimo_probe_http_finished",
+            "fields": {
+              "phase": "active",
+              "outcome": "succeeded",
+              "path": "private_proxy_probe",
+              "provider": "ipapiIs",
+              "attempt": "5F4A4F70-607B-41F4-82E0-8544D1FD7E98",
+              "family": "ipv4",
+              "duration_ms": "1529",
+              "lookup": "41CF3A41-3CC6-4AB2-9AA6-BFBF3830E148"
+            }
+          },
+          {
+            "timestamp": "2026-12-04T02:34:57.457Z",
+            "event": "lookup_succeeded",
+            "fields": {
+              "lookup": "41CF3A41-3CC6-4AB2-9AA6-BFBF3830E148",
+              "provider": "ipapiIs"
+            }
+          }
+        ],
+        "diagnostic_id": "F1",
+        "qualification": "passed"
+      },
+      {
+        "case": "F2-cfnetwork-default",
+        "results": [
+          {
+            "body_bytes": 942,
+            "elapsed_ms": 1505,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1276,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1275
+              }
+            ],
+            "provider": "ipWhois",
+            "round": 1,
+            "timestamp": "2026-12-04T02:35:56Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 333,
+            "elapsed_ms": 2303,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 2044,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 2043
+              }
+            ],
+            "provider": "ipapiIs",
+            "round": 1,
+            "timestamp": "2026-12-04T02:35:59Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 942,
+            "elapsed_ms": 1621,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1375,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1373
+              }
+            ],
+            "provider": "ipWhois",
+            "round": 2,
+            "timestamp": "2026-12-04T02:36:04Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 333,
+            "elapsed_ms": 1484,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1274,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1273
+              }
+            ],
+            "provider": "ipapiIs",
+            "round": 2,
+            "timestamp": "2026-12-04T02:36:07Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 942,
+            "elapsed_ms": 2794,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 2565,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 2564
+              }
+            ],
+            "provider": "ipWhois",
+            "round": 3,
+            "timestamp": "2026-12-04T02:36:11Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 333,
+            "elapsed_ms": 1506,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1297,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1296
+              }
+            ],
+            "provider": "ipapiIs",
+            "round": 3,
+            "timestamp": "2026-12-04T02:36:16Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 942,
+            "elapsed_ms": 1540,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1314,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1312
+              }
+            ],
+            "provider": "ipWhois",
+            "round": 4,
+            "timestamp": "2026-12-04T02:36:19Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 333,
+            "elapsed_ms": 1755,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1327,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1323
+              }
+            ],
+            "provider": "ipapiIs",
+            "round": 4,
+            "timestamp": "2026-12-04T02:36:23Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 942,
+            "elapsed_ms": 2169,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1370,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1368
+              }
+            ],
+            "provider": "ipWhois",
+            "round": 5,
+            "timestamp": "2026-12-04T02:36:27Z",
+            "TLS_policy": "production_default"
+          },
+          {
+            "body_bytes": 333,
+            "elapsed_ms": 2559,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1513,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1511
+              }
+            ],
+            "provider": "ipapiIs",
+            "round": 5,
+            "timestamp": "2026-12-04T02:36:31Z",
+            "TLS_policy": "production_default"
+          }
+        ],
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "TLS_validation": "system_default",
+        "secret_config_removed": true,
+        "diagnostic_id": "F2",
+        "qualification": "passed"
+      },
+      {
+        "case": "F3-cfnetwork-tls12",
+        "results": [
+          {
+            "body_bytes": 942,
+            "elapsed_ms": 2531,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1917,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1916
+              }
+            ],
+            "provider": "ipWhois",
+            "round": 1,
+            "timestamp": "2026-12-04T02:37:12Z",
+            "TLS_policy": "max_1.2"
+          },
+          {
+            "body_bytes": 333,
+            "elapsed_ms": 1648,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1439,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1437
+              }
+            ],
+            "provider": "ipapiIs",
+            "round": 1,
+            "timestamp": "2026-12-04T02:37:17Z",
+            "TLS_policy": "max_1.2"
+          },
+          {
+            "body_bytes": 942,
+            "elapsed_ms": 2198,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1508,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1508
+              }
+            ],
+            "provider": "ipWhois",
+            "round": 2,
+            "timestamp": "2026-12-04T02:37:21Z",
+            "TLS_policy": "max_1.2"
+          },
+          {
+            "body_bytes": 333,
+            "elapsed_ms": 1643,
+            "has_ip": true,
+            "http_status": 200,
+            "metrics": [
+              {
+                "cipher": "Optional(__C.tls_ciphersuite_t)",
+                "connect_ms": 1421,
+                "protocol": "h2",
+                "proxy": true,
+                "reused": false,
+                "TLS": "Optional(__C.tls_protocol_version_t)",
+                "TLS_ms": 1419
+              }
+            ],
+            "provider": "ipapiIs",
+            "round": 2,
+            "timestamp": "2026-12-04T02:37:25Z",
+            "TLS_policy": "max_1.2"
+          }
+        ],
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "TLS_validation": "system_default",
+        "secret_config_removed": true,
+        "diagnostic_id": "F3",
+        "qualification": "passed"
+      },
+      {
+        "case": "F4-curl-connect",
+        "results": [
+          {
+            "http_code": 200,
+            "http_connect": 200,
+            "http_version": "2",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.000229,
+            "time_appconnect": 1.235009,
+            "time_total": 1.469119,
+            "num_connects": 1,
+            "size_download": 942,
+            "provider": "ipWhois",
+            "protocol_request": "default",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:38:05.274038+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 200,
+            "http_version": "2",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.000251,
+            "time_appconnect": 1.564067,
+            "time_total": 1.779434,
+            "num_connects": 1,
+            "size_download": 333,
+            "provider": "ipapiIs",
+            "protocol_request": "default",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:38:08.832083+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 200,
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.000292,
+            "time_appconnect": 1.248573,
+            "time_total": 1.49655,
+            "num_connects": 1,
+            "size_download": 942,
+            "provider": "ipWhois",
+            "protocol_request": "http1.1",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:38:12.772752+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 200,
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.000272,
+            "time_appconnect": 1.788774,
+            "time_total": 2.004749,
+            "num_connects": 1,
+            "size_download": 333,
+            "provider": "ipapiIs",
+            "protocol_request": "http1.1",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:38:16.430866+00:00"
+          }
+        ],
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "TLS_validation": "system_default",
+        "secret_config_removed": true,
+        "diagnostic_id": "F4",
+        "qualification": "passed"
+      },
+      {
+        "case": "F5-curl-socks-remote",
+        "results": [
+          {
+            "http_code": 0,
+            "http_connect": 0,
+            "http_version": "0",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.00114,
+            "time_appconnect": 0.0,
+            "time_total": 2.012128,
+            "num_connects": 1,
+            "size_download": 0,
+            "provider": "ipWhois",
+            "protocol_request": "default",
+            "exit_code": 97,
+            "has_ip": false,
+            "timestamp": "2026-12-04T02:38:58.717346+00:00"
+          }
+        ],
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "TLS_validation": "system_default",
+        "secret_config_removed": true,
+        "diagnostic_id": "F5",
+        "qualification": "unqualified_comparison_path",
+        "reason": "Unbound proxy-endpoint route entered Mimo TUN; no TLS handshake completed."
+      },
+      {
+        "case": "F6-curl-socks-local",
+        "results": [
+          {
+            "http_code": 0,
+            "http_connect": 0,
+            "http_version": "0",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001127,
+            "time_appconnect": 0.0,
+            "time_total": 1.221381,
+            "num_connects": 1,
+            "size_download": 0,
+            "provider": "ipWhois",
+            "protocol_request": "default",
+            "exit_code": 97,
+            "has_ip": false,
+            "timestamp": "2026-12-04T02:39:39.128556+00:00"
+          }
+        ],
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "TLS_validation": "system_default",
+        "secret_config_removed": true,
+        "diagnostic_id": "F6",
+        "qualification": "unqualified_comparison_path",
+        "reason": "Unbound proxy-endpoint route entered Mimo TUN; no TLS handshake completed."
+      },
+      {
+        "case": "F5-curl-socks-remote-bound",
+        "results": [
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "2",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001374,
+            "time_appconnect": 1.358825,
+            "time_total": 1.58136,
+            "num_connects": 1,
+            "size_download": 942,
+            "provider": "ipWhois",
+            "protocol_request": "default",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:42:03.048655+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "2",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001714,
+            "time_appconnect": 2.125571,
+            "time_total": 2.354532,
+            "num_connects": 1,
+            "size_download": 333,
+            "provider": "ipapiIs",
+            "protocol_request": "default",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:42:06.788142+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001487,
+            "time_appconnect": 1.327316,
+            "time_total": 1.550441,
+            "num_connects": 1,
+            "size_download": 942,
+            "provider": "ipWhois",
+            "protocol_request": "http1.1",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:42:11.167624+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001213,
+            "time_appconnect": 1.242223,
+            "time_total": 1.449631,
+            "num_connects": 1,
+            "size_download": 333,
+            "provider": "ipapiIs",
+            "protocol_request": "http1.1",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:42:14.872802+00:00"
+          }
+        ],
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "TLS_validation": "system_default",
+        "secret_config_removed": true,
+        "bound_interface": "en0",
+        "diagnostic_id": "F7",
+        "qualification": "passed"
+      },
+      {
+        "case": "F6-curl-socks-local-bound",
+        "results": [
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "2",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001612,
+            "time_appconnect": 2.737669,
+            "time_total": 2.956817,
+            "num_connects": 1,
+            "size_download": 942,
+            "provider": "ipWhois",
+            "protocol_request": "default",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:42:54.486232+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "2",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001426,
+            "time_appconnect": 2.314076,
+            "time_total": 2.544422,
+            "num_connects": 1,
+            "size_download": 333,
+            "provider": "ipapiIs",
+            "protocol_request": "default",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:42:59.562779+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001504,
+            "time_appconnect": 1.382577,
+            "time_total": 1.608932,
+            "num_connects": 1,
+            "size_download": 942,
+            "provider": "ipWhois",
+            "protocol_request": "http1.1",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:43:04.255564+00:00"
+          },
+          {
+            "http_code": 200,
+            "http_connect": 0,
+            "http_version": "1.1",
+            "ssl_verify_result": 0,
+            "proxy_ssl_verify_result": 0,
+            "time_connect": 0.001531,
+            "time_appconnect": 1.305462,
+            "time_total": 1.518455,
+            "num_connects": 1,
+            "size_download": 333,
+            "provider": "ipapiIs",
+            "protocol_request": "http1.1",
+            "exit_code": 0,
+            "has_ip": true,
+            "timestamp": "2026-12-04T02:43:07.893639+00:00"
+          }
+        ],
+        "settled_seconds": 35,
+        "settled_unexpected_events": [],
+        "terminal_phase": "active",
+        "settings_preserved": true,
+        "routing_preserved": true,
+        "TLS_validation": "system_default",
+        "secret_config_removed": true,
+        "bound_interface": "en0",
+        "diagnostic_id": "F8",
+        "qualification": "passed"
+      }
+    ],
+    "limitations": [
+      "Delta historical error has only a localized description; its underlying NSError and TLS alert were not recorded.",
+      "Current VM success does not identify or fix the historical Delta failure.",
+      "The helper serialized negotiated TLS/cipher enums opaquely; exact negotiated TLS versions are unqualified. HTTP protocol and proxy/fresh-connection metrics are usable.",
+      "The TLS 1.2 case records a client configuration cap, not a verified negotiation-version field.",
+      "No test altered certificate validation or trust.",
+      "The VM and host network paths and historical proxy sessions are not equivalent."
+    ],
+    "final_verification": {
+      "samples": 18,
+      "observed_seconds": 39.45690083503723,
+      "settings_restored": true,
+      "proxy_and_routing_restored": true,
+      "mode": "rule",
+      "phase": "active",
+      "core_sha256": "49e2f183814021f35d7fcbfccc44386bbbdd26cced49fbb86b6fbf231ab6495f"
+    },
+    "cleanup": {
+      "owned_helpers_removed": true,
+      "owned_files_removed": 95,
+      "verified_archive_before_cleanup": true,
+      "VM_preserved": true
+    },
+    "private_archive_sha256": "43c0cd056477b87fd59e9005fcf7650bf34186e977b7b700c7a5ec3fb4ca8472",
+    "archive_contains_temporary_credential_config": false
+  }
+}

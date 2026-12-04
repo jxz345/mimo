@@ -806,17 +806,23 @@ final class MimoSystemRuntime {
         interfaces: [String], group: UInt32) throws -> MimoNativePolicyPreparation? {
         try owner.check()
         let scope = try nativePolicyScope(state: state)
+        var diagnosticCheck = "readback", liveDigest = "unavailable"
         do {
             let live = BoundedProcess.run("/sbin/pfctl", ["-a", MimoFirewallPolicy.anchor, "-sr"])
+            liveDigest = MimoPFHealthReceipt.digest(Data(live.text.utf8))
+            diagnosticCheck = live.status == 0 ? "expected_rules_match" : "pf_read_failed"
             guard live.status == 0, live.text == scope.expectedRules else { throw DaemonFailure.conflict }
             if state == "active" {
+                diagnosticCheck = "active_shape_or_interfaces"
                 guard let policy, try nativeTunnelInterfaces() == interfaces, live.text == policy.activeRules,
                       MimoFirewallPolicy.isActiveReadback(live.text, group: group, nativeInterfaces: interfaces,
                         nativeEgress: previousNative) else { throw DaemonFailure.conflict }
             } else {
+                diagnosticCheck = "blocked_shape"
                 guard MimoFirewallPolicy.isBlockedSnapshot(live.text, nativeEgress: .init()) ||
                       MimoFirewallPolicy.isBlockedSnapshot(live.text, nativeEgress: previousNative) else { throw DaemonFailure.conflict }
             }
+            diagnosticCheck = "native_snapshot_or_render"
             let native = MimoNativeEgressProbe.snapshot()
             try validateNativePolicyScope(scope, owner: owner)
             let rules: String
@@ -834,6 +840,12 @@ final class MimoSystemRuntime {
             // A concurrent guard/close can change the readback while the probe
             // runs. Attribute errors only to an unchanged owned snapshot.
             try validateNativePolicyScope(scope, owner: owner)
+            RuntimeLog.shared.info("mimo_native_policy_rejected", fields: [
+                "operation": owner.id.uuidString, "state": state, "check": diagnosticCheck,
+                "mutationEpoch": scope.mutationEpoch, "closeEpoch": scope.closeEpoch,
+                "expectedDigest": MimoPFHealthReceipt.digest(Data(scope.expectedRules.utf8)),
+                "liveDigest": liveDigest
+            ])
             throw error
         }
     }

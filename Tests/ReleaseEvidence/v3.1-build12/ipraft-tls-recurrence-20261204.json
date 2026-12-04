@@ -1,0 +1,1196 @@
+{
+  "captured_at": "2026-12-04T03:09:53.318856+00:00",
+  "machine": "Delta",
+  "inspection": "read-only XPC events/state and existing unified logs; no service/settings/network mutations or new provider requests",
+  "user_confirmed_sequence": "Selected IPRaft around 11:06 Singapore; switched back to Miyaip-SG around 11:07",
+  "time_zone": "Asia/Singapore (UTC+8)",
+  "source_event_range_utc": [
+    "2026-12-04T02:56:17.981Z",
+    "2026-12-04T03:09:50.437Z"
+  ],
+  "failed_providers": [
+    "ipapiCo",
+    "ipWhois",
+    "ipapiIs"
+  ],
+  "tls_signature": {
+    "NSError_domain": "NSURLErrorDomain",
+    "NSError_code": -1200,
+    "CFStream_domain": 3,
+    "SSL_error": -9816,
+    "SDK_constant": "errSSLClosedNoNotify",
+    "description": "server closed session with no notification",
+    "last_handshake_state": "TLS client read_server_hello",
+    "local_probe_port": 17891,
+    "failed_task_records": 3,
+    "connection_close_records": 6,
+    "provider_certificate_validation_failure_established": false,
+    "closing_component_identified": false,
+    "pqtls_fallback_log_does_not_establish_pqtls_as_cause": true
+  },
+  "native_policy_repeat": {
+    "count": 54,
+    "first_utc": "2026-12-04T03:06:51.683Z",
+    "last_utc": "2026-12-04T03:07:52.348Z",
+    "span_seconds": 60.665,
+    "median_gap_seconds": 1.135,
+    "occurs_after_tls_failures": true,
+    "error_type_counts": {
+      "DaemonFailure": 54
+    },
+    "records": [
+      {
+        "timestamp": "2026-12-04T03:06:51.683Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "B68E2859-47C8-42AA-A0AC-4EE141624D22",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:06:52.829Z",
+        "fields": {
+          "errorType": "DaemonFailure",
+          "operation": "ABD14373-73F1-4C8E-A844-E27385377505",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed",
+          "state": "blocked"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:06:54.035Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "CADE2716-75FA-4507-AEC6-3A6834E12204",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:06:55.214Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "AC4EA9A5-DBC9-40D5-A2E1-3363320BE2B1",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:06:56.341Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "D43B7523-6B63-48FD-9EA5-090D1DB8D918",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:06:57.470Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "94DA9896-0881-415A-A526-E61A71E3EE87",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:06:58.584Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "1B68549F-F960-4D3D-9BBE-BA371C264795",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:06:59.657Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "1165C95B-D250-47B2-886E-4900F3342A7B",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:00.784Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "37E7B78A-AFD4-49CA-926A-10FE1C301A9C",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:01.912Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "B7623A6E-EB00-4F8A-B077-713B7A079637",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:03.082Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "CC3A2663-B7EA-4661-A587-10EC4A83A980",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:04.171Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "3735ADEE-2651-4A6D-A4C9-6894CE156F60",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:05.344Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "9998F758-24F6-4376-8313-0B12FBB60CB7",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:06.472Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "A77703D0-FA17-4FA6-9E64-2A03AE7C0840",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:07.603Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "5567F481-F241-4687-8ABC-274D071D17EB",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:08.748Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "AA1E73A6-C31D-4153-8317-A4E37D791BD9",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:09.966Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "F215135A-685F-4AD3-9D1F-C6C84BADD387",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:11.124Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "D2742DC8-5DCE-41E3-B61E-FFE4CE279FCC",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:12.241Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "B78F64DB-F1FF-40C4-AF9B-D2AA13477DA1",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:13.398Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "42311DAD-C86E-4F78-A3C7-FBF00C0CFF5D",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:14.493Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "B72A9BE5-08BB-4C10-8C51-C67A111C5759",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:15.628Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "7C9E3CB5-5AD8-4815-94B3-DF22B71DC497",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:16.843Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "435A3D8E-0271-48A5-A287-7D7886D32B45",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:18.006Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "57E8C2F5-6F1E-4547-A77F-3B18A1535777",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:19.171Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "590C0D78-D0A8-4140-A286-E774C03DCE11",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:20.303Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "FD2446FA-3CBE-4039-B1D3-778F80CB3B3B",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:21.485Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "EAB6795A-FF8B-4359-8537-E009A9E9A5B9",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:22.599Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "3FEEA128-66E4-4B5C-A678-9F1ACB14A4B1",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:23.738Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "B5E36F7B-8B7C-41CF-BEBF-1110F299F938",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:24.951Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "98CB303C-D7FB-446A-899E-CDFFB04028E8",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:26.102Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "58751106-BCE7-48C7-8587-8E5082EA2004",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:27.243Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "4AE3F08E-F1AC-45DF-BA42-F79423214182",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:28.378Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "E6FBC20F-0D78-45A0-A123-FE3D750F7045",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:29.482Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "19B6D238-29B8-46CA-AAED-D4E1D655B3E5",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:30.598Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "082070FE-7D66-43D9-B5CC-194C003D4A86",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:31.823Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "B902A726-C42E-4904-9EFD-F1DFEB6D85C5",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:33.004Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "29FED338-9692-424B-A619-7180BF37F40A",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:34.118Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "606820A8-ED27-4818-8A45-CD968403F104",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:35.223Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "03E7F9C8-D2AB-44A0-A771-6C269BC39910",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:36.350Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "3E12F449-7664-4182-9DA0-512469D4DC33",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:37.566Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "F62B362F-697A-447A-B7B8-24B2AD128A53",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:38.622Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "03360E4C-CCF0-4378-92F2-B6B15273713D",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:39.799Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "977D782C-8114-4858-A082-813A93F6B0A2",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:40.997Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "78C49674-F5EB-4264-AF3D-4D6106723E5B",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:42.197Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "B6B872DF-00AE-426D-88F3-C5549D407502",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:43.306Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "383D15F8-F213-4331-B8EA-C9B5DE8F41CE",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:44.449Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "F5B76CE7-11BB-469B-BA11-0013D65D4131",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:45.613Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "EB3F0090-F3D1-44C5-B3E5-F51F8762E3DC",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:46.730Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "42C41920-4BA1-413F-822D-79EC86E04E19",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:47.840Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "200EF709-AE2C-4E15-BD9B-879FAC29EE5F",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:48.938Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "D4A7C653-4FC0-4F17-AC3C-04C5844B8EBC",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:50.082Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "E1D770D4-1E0D-4A1B-9A21-60A03FEE65D8",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:51.216Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "554E3667-167C-4A82-B37D-565FF59BD5F2",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      },
+      {
+        "timestamp": "2026-12-04T03:07:52.348Z",
+        "fields": {
+          "state": "blocked",
+          "operation": "1465CA0E-AC42-4340-BE06-90AF84C9CAA9",
+          "errorType": "DaemonFailure",
+          "stage": "preparation",
+          "reason": "policy_or_readback_failed"
+        }
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-04T03:06:45.713Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "Shared proxy configuration is changing."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:45.720Z",
+      "event": "mimo_routing_configuration_committed",
+      "fields": {
+        "revision": "28",
+        "mode": "rule"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:45.723Z",
+      "event": "mimo_proxy_catalog_changed",
+      "fields": {
+        "mode": "rule",
+        "revision": "28",
+        "family": "ipv4",
+        "operation": "selectProxy"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:45.735Z",
+      "event": "lookup_started",
+      "fields": {
+        "provider": "ipapiCo",
+        "lookup": "913E85A8-62E0-4161-ADAF-89857B434F98",
+        "trigger": "settings_changed"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:46.845Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "prepare"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:47.591Z",
+      "event": "mimo_probe_http_started",
+      "fields": {
+        "family": "ipv4",
+        "attempt": "ACDCC6A2-7891-49D3-9F68-10C7E647477B",
+        "lookup": "913E85A8-62E0-4161-ADAF-89857B434F98",
+        "provider": "ipapiCo",
+        "path": "private_proxy_probe",
+        "phase": "checking"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:47.906Z",
+      "event": "mimo_probe_http_finished",
+      "fields": {
+        "outcome": "failed",
+        "attempt": "ACDCC6A2-7891-49D3-9F68-10C7E647477B",
+        "family": "ipv4",
+        "provider": "ipapiCo",
+        "lookup": "913E85A8-62E0-4161-ADAF-89857B434F98",
+        "phase": "checking",
+        "path": "private_proxy_probe",
+        "duration_ms": "314"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:47.912Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "The IPv4 exit-IP check failed. Internet remains blocked. Retry the check or use Direct."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:47.924Z",
+      "event": "lookup_failed",
+      "fields": {
+        "provider": "ipapiCo",
+        "message": "A TLS error caused the secure connection to fail.",
+        "category": "transport",
+        "lookup": "913E85A8-62E0-4161-ADAF-89857B434F98"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:47.927Z",
+      "event": "provider_failure_paused",
+      "fields": {
+        "provider": "ipapiCo",
+        "reason": "transport",
+        "lookup": "913E85A8-62E0-4161-ADAF-89857B434F98",
+        "seconds": "599",
+        "explicitRetry": "true"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:47.946Z",
+      "event": "lookup_started",
+      "fields": {
+        "provider": "ipWhois",
+        "trigger": "recheck",
+        "lookup": "B672AAB0-0BC8-426B-9D5F-8E68F101BDD0"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:48.779Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "prepare"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:49.148Z",
+      "event": "mimo_probe_http_started",
+      "fields": {
+        "family": "ipv4",
+        "attempt": "408004B6-A9B2-4163-8BE9-3B8F9E2EF047",
+        "lookup": "B672AAB0-0BC8-426B-9D5F-8E68F101BDD0",
+        "provider": "ipWhois",
+        "path": "private_proxy_probe",
+        "phase": "checking"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:49.481Z",
+      "event": "mimo_probe_http_finished",
+      "fields": {
+        "outcome": "failed",
+        "attempt": "408004B6-A9B2-4163-8BE9-3B8F9E2EF047",
+        "family": "ipv4",
+        "provider": "ipWhois",
+        "lookup": "B672AAB0-0BC8-426B-9D5F-8E68F101BDD0",
+        "phase": "checking",
+        "path": "private_proxy_probe",
+        "duration_ms": "333"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:49.498Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "The IPv4 exit-IP check failed. Internet remains blocked. Retry the check or use Direct."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:49.513Z",
+      "event": "lookup_failed",
+      "fields": {
+        "message": "A TLS error caused the secure connection to fail.",
+        "provider": "ipWhois",
+        "category": "transport",
+        "lookup": "B672AAB0-0BC8-426B-9D5F-8E68F101BDD0"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:49.517Z",
+      "event": "provider_failure_paused",
+      "fields": {
+        "reason": "transport",
+        "seconds": "599",
+        "provider": "ipWhois",
+        "lookup": "B672AAB0-0BC8-426B-9D5F-8E68F101BDD0",
+        "explicitRetry": "true"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:49.540Z",
+      "event": "lookup_started",
+      "fields": {
+        "provider": "ipapiIs",
+        "trigger": "recheck",
+        "lookup": "AA326EDE-C601-4D10-B637-242163356DEC"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:50.341Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "prepare"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:50.640Z",
+      "event": "mimo_probe_http_started",
+      "fields": {
+        "family": "ipv4",
+        "attempt": "7FC6B737-30EC-486D-ABB4-E4A92E526F15",
+        "lookup": "AA326EDE-C601-4D10-B637-242163356DEC",
+        "provider": "ipapiIs",
+        "path": "private_proxy_probe",
+        "phase": "checking"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:50.952Z",
+      "event": "mimo_probe_http_finished",
+      "fields": {
+        "outcome": "failed",
+        "attempt": "7FC6B737-30EC-486D-ABB4-E4A92E526F15",
+        "family": "ipv4",
+        "provider": "ipapiIs",
+        "lookup": "AA326EDE-C601-4D10-B637-242163356DEC",
+        "phase": "checking",
+        "path": "private_proxy_probe",
+        "duration_ms": "310"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:50.957Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "The IPv4 exit-IP check failed. Internet remains blocked. Retry the check or use Direct."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:50.967Z",
+      "event": "lookup_failed",
+      "fields": {
+        "provider": "ipapiIs",
+        "message": "A TLS error caused the secure connection to fail.",
+        "category": "transport",
+        "lookup": "AA326EDE-C601-4D10-B637-242163356DEC"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:06:50.969Z",
+      "event": "provider_failure_paused",
+      "fields": {
+        "provider": "ipapiIs",
+        "reason": "transport",
+        "lookup": "AA326EDE-C601-4D10-B637-242163356DEC",
+        "seconds": "599",
+        "explicitRetry": "true"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:53.298Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "Shared proxy configuration is changing."
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:53.302Z",
+      "event": "mimo_routing_configuration_committed",
+      "fields": {
+        "mode": "rule",
+        "revision": "29"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:53.305Z",
+      "event": "mimo_proxy_catalog_changed",
+      "fields": {
+        "mode": "rule",
+        "family": "ipv4",
+        "operation": "selectProxy",
+        "revision": "29"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:53.314Z",
+      "event": "lookup_started",
+      "fields": {
+        "provider": "ipapiIs",
+        "trigger": "settings_changed",
+        "lookup": "DEF7A511-0790-47B3-9601-6170AE58F747"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:54.544Z",
+      "event": "mimo_gate_closed",
+      "fields": {
+        "reason": "prepare"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:55.458Z",
+      "event": "mimo_probe_http_started",
+      "fields": {
+        "family": "ipv4",
+        "attempt": "BB6F417C-1812-4ED2-ABCA-F25F648E74F7",
+        "lookup": "DEF7A511-0790-47B3-9601-6170AE58F747",
+        "provider": "ipapiIs",
+        "path": "private_proxy_probe",
+        "phase": "checking"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:57.605Z",
+      "event": "mimo_probe_http_finished",
+      "fields": {
+        "outcome": "succeeded",
+        "attempt": "BB6F417C-1812-4ED2-ABCA-F25F648E74F7",
+        "family": "ipv4",
+        "provider": "ipapiIs",
+        "lookup": "DEF7A511-0790-47B3-9601-6170AE58F747",
+        "phase": "checking",
+        "path": "private_proxy_probe",
+        "duration_ms": "2147"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:58.012Z",
+      "event": "mimo_traffic_opened",
+      "fields": {
+        "family": "ipv4",
+        "mode": "rule",
+        "attempt": "BB6F417C-1812-4ED2-ABCA-F25F648E74F7"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T03:07:58.027Z",
+      "event": "lookup_succeeded",
+      "fields": {
+        "provider": "ipapiIs",
+        "lookup": "DEF7A511-0790-47B3-9601-6170AE58F747"
+      }
+    }
+  ],
+  "unified_evidence": [
+    {
+      "timestamp": "2026-12-04 11:06:47.630039+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C310.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client enter_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.630080+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C310.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.809784+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "nw_protocol_boringssl_initiate_pqtls_fallback(2342) PQ-TLS fallback disallowed for endpoint; skipping PQ-TLS fallback"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.810031+0800",
+      "processID": 47147,
+      "category": "connection",
+      "message": "nw_flow_error [C310.1.1.1 <ip>:17891 in_progress socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] Output protocol (tls) sent error: server closed session with no notification"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.813811+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C311.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client enter_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.813834+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C311.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.933279+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "nw_protocol_boringssl_initiate_pqtls_fallback(2342) PQ-TLS fallback disallowed for endpoint; skipping PQ-TLS fallback"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.933593+0800",
+      "processID": 47147,
+      "category": "connection",
+      "message": "nw_flow_error [C311.1.1.1 <ip>:17891 in_progress socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] Output protocol (tls) sent error: server closed session with no notification"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:47.934633+0800",
+      "processID": 47147,
+      "category": "Default",
+      "message": "Task <374C25C8-A52C-4B4C-AB21-13D45D40CC36>.<1> finished with error [-1200] Error Domain=NSURLErrorDomain Code=-1200 UserInfo={_kCFStreamErrorCodeKey=-9816, NSUnderlyingError=0x78d1804720 {Error Domain=kCFErrorDomainCFNetwork Code=-1200 UserInfo={_kCFStreamPropertySSLClientCertificateState=0, _kCFNetworkCFStreamSSLErrorOriginalValue=-9816, _kCFStreamErrorDomainKey=3, _kCFStreamErrorCodeKey=-9816, _NSURLErrorNWPathKey=<private>}}, _NSURLErrorFailingURLSessionTaskErrorKey=<private>, _NSURLErrorRelatedURLSessionTaskErrorKey=<private>, NSLocalizedDescription=<private>, NSErrorFailingURLStringKey=<private>, NSErrorFailingURLKey=<private>, _kCFStreamErrorDomainKey=3}"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.187178+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C312.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client enter_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.187227+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C312.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.383504+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "nw_protocol_boringssl_initiate_pqtls_fallback(2342) PQ-TLS fallback disallowed for endpoint; skipping PQ-TLS fallback"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.383883+0800",
+      "processID": 47147,
+      "category": "connection",
+      "message": "nw_flow_error [C312.1.1.1 <ip>:17891 in_progress socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] Output protocol (tls) sent error: server closed session with no notification"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.387066+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C313.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client enter_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.387091+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C313.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.509325+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "nw_protocol_boringssl_initiate_pqtls_fallback(2342) PQ-TLS fallback disallowed for endpoint; skipping PQ-TLS fallback"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.509484+0800",
+      "processID": 47147,
+      "category": "connection",
+      "message": "nw_flow_error [C313.1.1.1 <ip>:17891 in_progress socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] Output protocol (tls) sent error: server closed session with no notification"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:49.510549+0800",
+      "processID": 47147,
+      "category": "Default",
+      "message": "Task <88EBB6A7-C0FD-4F3E-A373-EC1A9891F7D6>.<1> finished with error [-1200] Error Domain=NSURLErrorDomain Code=-1200 UserInfo={_kCFStreamErrorCodeKey=-9816, NSUnderlyingError=0x78d1807db0 {Error Domain=kCFErrorDomainCFNetwork Code=-1200 UserInfo={_kCFStreamPropertySSLClientCertificateState=0, _kCFNetworkCFStreamSSLErrorOriginalValue=-9816, _kCFStreamErrorDomainKey=3, _kCFStreamErrorCodeKey=-9816, _NSURLErrorNWPathKey=<private>}}, _NSURLErrorFailingURLSessionTaskErrorKey=<private>, _NSURLErrorRelatedURLSessionTaskErrorKey=<private>, NSLocalizedDescription=<private>, NSErrorFailingURLStringKey=<private>, NSErrorFailingURLKey=<private>, _kCFStreamErrorDomainKey=3}"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.680157+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C314.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client enter_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.680207+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C314.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.860335+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "nw_protocol_boringssl_initiate_pqtls_fallback(2342) PQ-TLS fallback disallowed for endpoint; skipping PQ-TLS fallback"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.860441+0800",
+      "processID": 47147,
+      "category": "connection",
+      "message": "nw_flow_error [C314.1.1.1 <ip>:17891 in_progress socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] Output protocol (tls) sent error: server closed session with no notification"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.862700+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C315.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client enter_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.862721+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C315.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.979072+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "nw_protocol_boringssl_initiate_pqtls_fallback(2342) PQ-TLS fallback disallowed for endpoint; skipping PQ-TLS fallback"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.979204+0800",
+      "processID": 47147,
+      "category": "connection",
+      "message": "nw_flow_error [C315.1.1.1 <ip>:17891 in_progress socket-flow (satisfied (Path is satisfied), viable, interface: lo0)] Output protocol (tls) sent error: server closed session with no notification"
+    },
+    {
+      "timestamp": "2026-12-04 11:06:50.980227+0800",
+      "processID": 47147,
+      "category": "Default",
+      "message": "Task <2CBE3DAD-737D-4693-8C1D-2A987B3A39A9>.<1> finished with error [-1200] Error Domain=NSURLErrorDomain Code=-1200 UserInfo={_kCFStreamErrorCodeKey=-9816, NSUnderlyingError=0x78d1806df0 {Error Domain=kCFErrorDomainCFNetwork Code=-1200 UserInfo={_kCFStreamPropertySSLClientCertificateState=0, _kCFNetworkCFStreamSSLErrorOriginalValue=-9816, _kCFStreamErrorDomainKey=3, _kCFStreamErrorCodeKey=-9816, _NSURLErrorNWPathKey=<private>}}, _NSURLErrorFailingURLSessionTaskErrorKey=<private>, _NSURLErrorRelatedURLSessionTaskErrorKey=<private>, NSLocalizedDescription=<private>, NSErrorFailingURLStringKey=<private>, NSErrorFailingURLKey=<private>, _kCFStreamErrorDomainKey=3}"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:55.492906+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client enter_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:55.493031+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.312827+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client read_hello_retry_request"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.312845+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client read_server_hello"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.313041+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client read_encrypted_extensions"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.313051+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client read_certificate_request"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.313056+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client read_server_certificate"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.313076+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client read_server_certificate_verify"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319016+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client read_server_finished"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319054+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client send_end_of_early_data"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319065+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client send_client_encrypted_extensions"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319067+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client send_client_certificate"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319067+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client complete_second_flight"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319114+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS 1.3 client done"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319225+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client finish_client_handshake"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319234+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2940) [C316.1.1.1:2][0x78d0efc7e0] Client handshake state: TLS client done"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.319250+0800",
+      "processID": 47147,
+      "category": "boringssl",
+      "message": "boringssl_context_info_handler(2929) [C316.1.1.1:2][0x78d0efc7e0] Client handshake done"
+    },
+    {
+      "timestamp": "2026-12-04 11:07:57.320608+0800",
+      "processID": 47147,
+      "category": "Default",
+      "message": "Connection 316: TLS handshake complete"
+    }
+  ],
+  "state_at_capture": {
+    "selected_proxy": "Miyaip-SG",
+    "mode": "rule",
+    "family": "ipv4",
+    "phase": "active",
+    "status": [
+      "ready"
+    ]
+  },
+  "log_audit": {
+    "no_TLS_failures": "FAIL: three provider lookups failed",
+    "no_repeated_native_policy_failures": "FAIL: 54 failures across more than 60 seconds",
+    "recovery_after_user_proxy_change": "PASS: ipapi.is succeeded, traffic reopened on Miyaip-SG"
+  },
+  "private_capture_sha256": {
+    "events.private.json": "6ec347820b3da0e775e84654f2d350ab9d0ac375b4868292eaf5b184c79b1b98",
+    "state.private.json": "4698f3602fe1fadba11a48d73fafc45dae0f5c811ba547945c25a0c4bbf311c1",
+    "unified-tls.private.json": "71e48e4cd2f28c5455f5bf4dcaa894470ab9473aec11843c9b692d932e49596d"
+  }
+}

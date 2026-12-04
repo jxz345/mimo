@@ -1057,3 +1057,39 @@ Physical login switching, forced sleep, Wi-Fi hardware changes and pre-loader
 boot behavior remain separate qualifications. Detection intervals are not maximum
 leakage windows. See the v3 plan’s T01–T14 mapping and implementation record for
 executed evidence and unresolved limits.
+
+
+## Build 13: bounded transport diagnostics (3.1)
+
+This is instrumentation only; the observation/block-first trigger rules, TLS
+policy, provider pause/retry policy and firewall transactions are unchanged.
+
+- Core owns one read-only Unix-controller warning subscription, started with the
+  coordinator and retried only when another protected lookup needs it. It runs on
+  a utility queue, cannot change engine configuration, and stops with core. No
+  new launchd job, child daemon or engine build is introduced. A disconnected
+  subscription cannot trigger an exit check, repair, provider pause or gate change.
+- Protected Rule/Global checks open a bounded provider/time correlation window
+  through two seconds after completion, retaining at most eight classified
+  warnings (four concurrent windows maximum, 32 KiB input-line limit). Unknown
+  payloads, unrelated destinations and all raw warning text are discarded.
+  Subscription coverage is explicitly best effort, not socket-level attribution.
+  The unchanged engine can ignore a SOCKS CONNECT rejection reply; an empty
+  warning window cannot establish successful upstream connection.
+- Both Direct and protected primary IP checks record numeric underlying errors
+  before provider error wrapping; up to four URLSession transaction metrics show
+  whether CONNECT/TLS started/completed. Cancellation and IPinfo's redirect/token
+  policy are unchanged. Direct checks do not open engine correlation windows.
+- Native-policy preparation rejection records its exact failed check, state,
+  operation, epochs and rule digests only after validating the ownership scope.
+  It does not alter the existing retry algorithm.
+- All records use RuntimeLog's existing redaction, queue limits, rotation,
+  retention and disk caps. No credentials, raw URLs, full NSError userInfo, proxy
+  endpoints or raw PF rules are added. Core log/Copy Diagnostics expose them.
+
+Sources: [lookup diagnostics](../Sources/MimoShared/LookupTransportDiagnostics.swift),
+[session metrics](../Sources/MimoService/MimoLookupSession.swift),
+[engine subscriber](../Sources/MimoService/MimoEngineDiagnostics.swift),
+[coordinator](../Sources/MimoService/MimoCoordinator.swift),
+[native-policy diagnostics](../Sources/MimoService/MimoSystemRuntime.swift).
+Validation and limitations: [IPRaft investigation](MIMO_IPRAFT_TLS_INVESTIGATION.md).

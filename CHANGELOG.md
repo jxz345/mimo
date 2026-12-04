@@ -1,5 +1,11 @@
 # Mimo changelog
 
+## 3.1 (build 13) — 2026-12-04
+
+- Add bounded, credential-free exit-IP transport diagnostics: numeric TLS/URL/CFStream errors, connection metrics, proxy UUID and request ownership, plus provider-correlated engine failure categories from a read-only controller subscription.
+- Identify the precise native-policy preparation check that rejects an unchanged owned snapshot. Preserve routing, TLS trust/negotiation, provider pauses, retries and firewall behavior. No engine binary or profile change.
+- Retain existing log rotation and caps. This is an investigation build; it does not claim to fix the intermittent IPRaft TLS closure reported on Delta.
+
 ## 3.1 (build 12) — 2026-11-28
 
 - Keep an unchanged approved Rule/Global path open during manual, periodic and provider observations. Close on a disallowed IPv4 result; preserve the failed address. Real network, proxy, mode and profile changes still block before verification.
