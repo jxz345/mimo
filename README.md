@@ -743,7 +743,7 @@ freezes the displayed records and exports. **Copy All** copies the selected tab;
 
 For intermittent exit-IP TLS failures, Core log records `mimo_probe_transport_error`
 (allowlisted NSError domains, codes and numeric CFStream/SSL causes) and
-`mimo_probe_transport_metrics` (up to four transactions: CONNECT/TLS completion,
+`mimo_probe_transport_metrics` (up to four transactions: connection/TLS timestamps,
 protocol, negotiated TLS/cipher, HTTP status and TLS duration). Request records
 carry lookup/attempt, proxy UUID, mode, revision and network generation, without
 proxy endpoints, names, passwords, tokens, headers or URLs.

@@ -2,7 +2,7 @@
   "version": "3.1",
   "build": "13",
   "scope": "Diagnostics only; Delta runtime unchanged",
-  "targeted_checks_completed": 7,
+  "targeted_checks_completed": 8,
   "targeted_checks_planned": 8,
   "portable_tests": {
     "passed": 248,
@@ -304,5 +304,67 @@
     "reason": "Expected warning for SOCKS CONNECT reply 5; unchanged engine ignores REP",
     "result_retained_as_limitation": true
   },
-  "published_brew_reinstall": "pending"
+  "published_brew_reinstall": {
+    "passed": true,
+    "command": "brew reinstall --cask jxz345/tap/mimo",
+    "duration_seconds": 71.59,
+    "exit_status": 0,
+    "authentication_cleanup": {
+      "drop_absent": true,
+      "credential_directory_absent": true,
+      "global_sudo_syntax_valid": true
+    },
+    "verification": {
+      "passed": true,
+      "version": "3.1",
+      "build": "13",
+      "core_sha256": "3c0f52423ce661f515d4bc36d7066dd58167211823492f55801377779ea10e69",
+      "signature_verified": true,
+      "services_running": [
+        "com.mimo.core",
+        "com.mimo.supervisor",
+        "com.mimo.mihomo"
+      ],
+      "fresh_PF_and_launchd_health": true,
+      "heartbeat_healthy": true,
+      "settings_and_credentials_preserved": true,
+      "original_Rule_IPRaft_restored": true,
+      "settled_seconds": 35.2,
+      "settled_samples": 15,
+      "unexpected_events": 0
+    }
+  },
+  "published_assets": {
+    "url": "https://github.com/jxz345/mimo/releases/tag/v3.1-build.13",
+    "digests": {
+      "Mimo-3.1.zip": "bb99e7afe78e39cd8dc73ac33d36affa91dd0a2e3a2456687d448fc2c0802126",
+      "Mimo-3.1.pkg": "819ec2a12a5ab2d550e32a6a80123200c1cf9052fee540dcf7b81b5978b8f6a3",
+      "install.sh": "f1de5d1d902fdf0f92a3c528ea5f5ec70a4fbc1264553bc13d5c36e70a373e48",
+      "release-build.json": "0fcd13af013d9fe76d8a65d9b73ce10aa721307d85471ccacfeb41c65cb88a5c",
+      "SHA256SUMS": "15b09303f5ea0689cd49a3a49d97c71e151fbb08003c9bedd4f3d40cdf7113e6"
+    },
+    "all_verified": true
+  },
+  "tap": {
+    "version": "3.1",
+    "url": "https://github.com/jxz345/mimo/releases/download/v3.1-build.13/Mimo-3.1.zip",
+    "sha256": "bb99e7afe78e39cd8dc73ac33d36affa91dd0a2e3a2456687d448fc2c0802126",
+    "tap_commit": "dc4d4fec42fb8a3abb7e7e4a6135cb60da751535"
+  },
+  "engine_binary": {
+    "unchanged_from_installed_build12": true,
+    "sha256": "6925603de8a31decb3919c607a97cee2845afc5ea70aa4c2797620e775f143ca"
+  },
+  "release_source_commit": "ff1c293b83f92845958eae5a5321d3e1444e040d",
+  "Delta": {
+    "runtime_unchanged": true,
+    "installed_build_after_testing": "12"
+  },
+  "cleanup": {
+    "owned_helpers_removed": true,
+    "VM_preserved": true,
+    "credential_backup_removed_without_export": true,
+    "archived_before_removal": true
+  },
+  "private_evidence_archive_sha256": "0280f66397e2a63db98ecc0ecf2aa8ca99eb52d2a5943e5078c13bf263bfb02a"
 }

@@ -1078,7 +1078,7 @@ policy, provider pause/retry policy and firewall transactions are unchanged.
   warning window cannot establish successful upstream connection.
 - Both Direct and protected primary IP checks record numeric underlying errors
   before provider error wrapping; up to four URLSession transaction metrics show
-  whether CONNECT/TLS started/completed. Cancellation and IPinfo's redirect/token
+  available connection/TLS timestamps. Cancellation and IPinfo's redirect/token
   policy are unchanged. Direct checks do not open engine correlation windows.
 - Native-policy preparation rejection records its exact failed check, state,
   operation, epochs and rule digests only after validating the ownership scope.

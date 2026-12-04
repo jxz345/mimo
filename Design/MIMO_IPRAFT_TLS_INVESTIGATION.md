@@ -277,7 +277,7 @@ policy and firewall transactions are unchanged. Added instrumentation records:
 | 5. Engine upstream failure diagnostics | PASS with explicit engine limitation | mimo-vm isolated loopback fixture: SOCKS auth rejection captured; CONNECT rejection reproduced but not reported by unchanged engine |
 | 6. TLS closure diagnostics | PASS | mimo-vm isolated loopback fixture: SOCKS success, ClientHello observed, then closure; numeric -1200/-9816 captured, credentials absent |
 | 7. Installed candidate / healthy IPRaft / event audit | PASS | mimo-vm build 13: Direct and private-proxy TLS 1.3 metrics, 37.4 seconds / 16 settled samples, zero abnormal events; original Rule/IPv4 IPRaft, settings and credentials preserved |
-| 8. Published Homebrew reinstall and health | Pending | mimo-vm only |
+| 8. Published Homebrew reinstall and health | PASS | mimo-vm: public cask reinstall exits 0 in 71.59 s; build/signature/core hashes verified; all three services running, fresh firewall/launchd health and healthy heartbeat; 35.2 s / 15 settled samples with zero abnormal events; original settings, credentials and Rule/IPRaft restored |
 
 ### Preserved failed oracle and newly identified limitation
 
@@ -305,3 +305,20 @@ Reproducible controls: [shared sanitizers](../Tests/MimoSharedTests/LookupTransp
 [VM fixtures](../Tests/MimoServiceTests/TransportDiagnostics/vm-fixtures.py).
 
 Build-13 sanitized evidence: [transport diagnostics](../Tests/ReleaseEvidence/v3.1-build13/transport-diagnostics.json).
+
+All **8/8 targeted release checks completed**. Homebrew still reports marketing
+version 3.1; the app and manifest report build 13. Release source: `ff1c293`;
+tap update: `dc4d4fec42fb8a3abb7e7e4a6135cb60da751535`. All five GitHub artifact
+digests match the local release. The engine hash remains
+`6925603de8a31decb3919c607a97cee2845afc5ea70aa4c2797620e775f143ca`.
+No unrelated VM matrix was rerun. Delta's app still reports build 12 after
+qualification; no Delta install, service, network or trust operation was performed.
+
+[Published release](https://github.com/jxz345/mimo/releases/tag/v3.1-build.13).
+For this same-marketing-version update, run `brew update` then
+`brew reinstall --cask jxz345/tap/mimo`.
+
+Temporary VM fixtures/helpers were removed after archiving evidence. The local
+credential backup was deleted on the VM without export. Temporary Homebrew
+authentication files and its scoped sudo setting were removed and sudo syntax
+validated. The existing VM and trusted test certificate were retained.
