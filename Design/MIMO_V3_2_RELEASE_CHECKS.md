@@ -129,3 +129,9 @@ UI group.** [Final VM state](../Tests/ReleaseEvidence/v3.2-build15/final-vm-stat
 records active Rule/IPv4 with ProxySocks5, running GUI, healthy heartbeat/PF/launchd,
 retained settings/passwords and a 38.1-second, 18-sample audit with zero unexpected
 events. Live small-screen resize and native error-label clicks remain unqualified.
+
+[Cleanup evidence](../Tests/ReleaseEvidence/v3.2-build15/cleanup.json): the owner-only
+VM test workspace and private backups, four candidate archive/cache copies, and
+five failed-Brew temporary directories were removed. All nine temporary Brew
+authentication scopes were absent. The VM tap matches the published build 15 cask;
+the trusted test certificate remains installed for future tests.
