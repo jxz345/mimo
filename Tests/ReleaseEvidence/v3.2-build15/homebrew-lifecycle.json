@@ -1,0 +1,124 @@
+{
+  "build": "15",
+  "version": "3.2",
+  "VM": "mimo-vm",
+  "passed": true,
+  "commands": [
+    {
+      "label": "10-reinstall15",
+      "arguments": [
+        "reinstall",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796363857.67182,
+      "passed": true,
+      "status": 0,
+      "finished_epoch": 1796363905.122448,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      },
+      "verification": {
+        "label": "10-reinstall15-verified",
+        "kind": "installed",
+        "started_epoch": 1796363924.9940648,
+        "configuration_retained": true,
+        "credentials_retained": true,
+        "hosts_retained": true,
+        "trust_retained": true,
+        "version": "3.2",
+        "build": "15",
+        "core_sha256": "a47929b9948ed7892a43fa6d234438be16152dd172b51c02cc20d86b9eb06c0e",
+        "signature_valid": true,
+        "services_running": 3,
+        "healthy_Direct": true,
+        "exact_literal_tracking": true,
+        "settled_seconds": 35,
+        "settled_samples": 31,
+        "passed": true
+      },
+      "settled_event_counts": {
+        "mimo_infrastructure_check_started": 3,
+        "mimo_infrastructure_check_finished": 2,
+        "mimo_log_maintenance": 1
+      },
+      "settled_errors": 0
+    },
+    {
+      "label": "11-uninstall15",
+      "arguments": [
+        "uninstall",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796363992.295169,
+      "passed": true,
+      "status": 0,
+      "finished_epoch": 1796364001.791407,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      },
+      "verification": {
+        "label": "11-uninstall15-verified",
+        "kind": "uninstalled",
+        "started_epoch": 1796364002.664568,
+        "configuration_retained": true,
+        "credentials_retained": true,
+        "hosts_retained": true,
+        "trust_retained": true,
+        "app_absent": true,
+        "all_Mimo_jobs_absent": true,
+        "all_Mimo_rules_references_absent": true,
+        "protected_DNS_absent": true,
+        "TUN_absent": true,
+        "native_HTTPS_endpoints": 2,
+        "passed": true
+      }
+    },
+    {
+      "label": "12-install15",
+      "arguments": [
+        "install",
+        "--cask",
+        "jxz345/tap/mimo"
+      ],
+      "started_epoch": 1796364048.579632,
+      "passed": true,
+      "status": 0,
+      "finished_epoch": 1796364083.8299992,
+      "cleanup": {
+        "drop_absent": true,
+        "credential_directory_absent": true,
+        "global_sudo_syntax_valid": true
+      },
+      "verification": {
+        "label": "12-install15-verified",
+        "kind": "installed",
+        "started_epoch": 1796364084.1823602,
+        "configuration_retained": true,
+        "credentials_retained": true,
+        "hosts_retained": true,
+        "trust_retained": true,
+        "version": "3.2",
+        "build": "15",
+        "core_sha256": "a47929b9948ed7892a43fa6d234438be16152dd172b51c02cc20d86b9eb06c0e",
+        "signature_valid": true,
+        "services_running": 3,
+        "healthy_Direct": true,
+        "exact_literal_tracking": true,
+        "settled_seconds": 35,
+        "settled_samples": 32,
+        "passed": true
+      },
+      "settled_event_counts": {
+        "mimo_infrastructure_check_started": 3,
+        "mimo_infrastructure_check_finished": 3
+      },
+      "settled_errors": 0
+    }
+  ]
+}

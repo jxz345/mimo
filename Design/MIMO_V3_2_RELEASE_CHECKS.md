@@ -38,8 +38,8 @@ Runtime changes and synthetic failures run only on `mimo-vm` (`mimo-test-macos`)
 | 8 | Post-preflight runtime failure settles blocked; retry succeeds from blocked; 35-second event/PF audit | mimo-vm | Passed: probe permission removed, 36+ seconds blocked without a loop, replacement admitted and approved |
 | 9 | Rapid Direct during stalled candidate, then protected recovery; no delayed switch | mimo-vm | Passed: stalled test cancelled, old selection retained, 36+ seconds stable Direct and restored Rule |
 | 10 | Native taller dashboard, small-screen fit, proxy error presentation and navigation event audit | mimo-vm | Qualified: user confirmed taller dashboard fits without scrolling on mimo-vm; automated native clicks unavailable (CUA noWindowsAvailable). Small-screen fitting reviewed in code; live resize/error-label clicks not requalified |
-| 11 | Release signatures, version/build, checksums and credential/artifact audit | Build artifacts | Build 14 artifacts passed signature/privacy checks; build 15 artifact checks pending |
-| 12 | Published Brew install/reinstall/uninstall/install, cleanup and restored original VM settings | mimo-vm | Build 14 failed and was withdrawn; promotion candidate passes installation, build 15 lifecycle pending |
+| 11 | Release signatures, version/build, checksums and credential/artifact audit | Build artifacts | Passed: build 15 ZIP/package hashes, app signature and 3.2/build15 identity; engine bytes unchanged; no local configuration or test helpers in archive |
+| 12 | Published Brew install/reinstall/uninstall/install, cleanup, retained settings and requested VM selection | mimo-vm | Passed: published build 15 Brew reinstall, uninstall and fresh install; all three roles healthy, 35-second settled audits, complete PF/DNS/TUN cleanup and native HTTPS; final ProxySocks5/Rule restoration recorded separately |
 
 RPC tests are not counted as UI clicks. Each failure/recovery audit correlates
 core, supervisor, GUI and physical PF state where applicable. Settled failures
@@ -95,3 +95,37 @@ Isolated engine execution experiments did not reproduce the full installer
 failure and are not counted as fixes or release passes. The first such experiment
 had PF disabled after uninstall; the corrected enabled-PF experiment also passed.
 The before/after Brew runs, not those isolated experiments, qualify promotion.
+
+### Published build 15 lifecycle
+
+[Lifecycle evidence](../Tests/ReleaseEvidence/v3.2-build15/homebrew-lifecycle.json)
+records successful Brew reinstall, uninstall and fresh install using the published
+ZIP. Both installed checks verified the matching core/engine hashes and sealed
+app, all three launchd roles, fresh healthy PF/heartbeat/launchd evidence, and
+35 seconds of stable Direct with no error events or unsolicited gate changes.
+Uninstall removed the app, helpers/jobs, current/legacy Mimo PF rules/references,
+DNS override and TUN. Two independent native HTTPS destinations worked. Shared
+configuration, local credentials, hosts file and certificate trust were retained.
+All temporary authenticated Brew helpers were removed after each operation.
+
+Three additional local installer controls passed: executable identity survives
+promotion, a missing staged file leaves the installed file unchanged, and the
+prior engine backup remains usable for rollback. The 259 shared tests passed
+again before packaging. The earlier proxy protocol/core/VM evidence is retained;
+those unchanged behaviors were not rerun as an unrelated campaign.
+
+Artifact identity: [build 15 audit](../Tests/ReleaseEvidence/v3.2-build15/artifact-audit.json).
+Installer before/after: [reproduction](../Tests/ReleaseEvidence/v3.2-build15/installer-reproduction.json).
+
+Final restoration uses ProxySocks5 in Rule/IPv4, as requested (the saved IPRaft
+entry remains available). The final-state checker compares decoded settings; its
+first byte comparison rejected JSON key-order changes even though every setting
+was identical. The sudo-launched GUI open attempt also failed; launching as the
+logged-in GUI account through SSH succeeded. These are test-harness corrections,
+not evidence of lost settings or a Mimo service failure.
+
+**Completed: 12/12 planned check groups — 11 passed and one user-confirmed/qualified
+UI group.** [Final VM state](../Tests/ReleaseEvidence/v3.2-build15/final-vm-state.json)
+records active Rule/IPv4 with ProxySocks5, running GUI, healthy heartbeat/PF/launchd,
+retained settings/passwords and a 38.1-second, 18-sample audit with zero unexpected
+events. Live small-screen resize and native error-label clicks remain unqualified.

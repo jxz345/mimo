@@ -1,0 +1,13 @@
+{
+  "version": "3.2",
+  "build": "15",
+  "manifest_and_checksums_match": true,
+  "signature_verified": true,
+  "no_local_configuration_or_test_helpers_in_archive": true,
+  "core_sha256": "a47929b9948ed7892a43fa6d234438be16152dd172b51c02cc20d86b9eb06c0e",
+  "assets": {
+    "Mimo-3.2.pkg": "c84e898eec3faace47985fc5db6799091f2b2948c469811c77df4ce501aa4a5a",
+    "Mimo-3.2.zip": "69ffc519c28841c6f54491fb67aa7215f075245b8370eea5a47de9a1231ec694"
+  },
+  "engine_sha256": "6925603de8a31decb3919c607a97cee2845afc5ea70aa4c2797620e775f143ca"
+}

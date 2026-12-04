@@ -694,7 +694,7 @@ Rule and Global, plus separate 90-second Dashboard/all-six-Settings observations
 with zero lookup or gate command. The observed exit IPv4 remains allowed. Startup
 preparation and two source-audit gaps remain explicitly open in that report.
 
-Event Log includes `mimo_installation`, `mimo_installation_engine_check_failed`
+Event Log and its raw service-log tabs include `mimo_installation`, `mimo_installation_engine_check_failed`
 (numeric status, duration and version-match flag; no process output), `mimo_pf_policy_installed`,
 `mimo_runtime_command_failed` (program, PF operation flag, status, timeout and
 elapsed time only; no command contents),

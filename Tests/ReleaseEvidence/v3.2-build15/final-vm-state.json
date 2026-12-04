@@ -1,0 +1,23 @@
+{
+  "version": "3.2",
+  "build": "15",
+  "proxy": "ProxySocks5",
+  "mode": "rule",
+  "family": "ipv4",
+  "phase": "active",
+  "effectiveMode": "rule",
+  "heartbeat_healthy": true,
+  "PF_healthy": true,
+  "launchd_healthy": true,
+  "settings_and_credentials_retained": true,
+  "catalog_entries": 2,
+  "comparison_note": "Decoded settings retained; JSON serialization key order changed",
+  "GUI_running": true,
+  "GUI_launch_method": "SSH as GUI account; sudo-launched open failed before observation",
+  "restoration_via": "production RPC; GUI launch only, not native clicks",
+  "settled": {
+    "seconds": 38.1,
+    "samples": 18,
+    "unexpected_events": 0
+  }
+}
